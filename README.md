@@ -244,6 +244,7 @@ node --test tests/mars-task.test.cjs
 
 - [后端架构、接口与故障排查](src/backend/README.md)
 - [简易配置与本地数据目录](docs/simple-config.md)
+- [服务器部署与 HTTPS 配置](docs/server-deployment.md)
 - [灵活会话与异步标题](docs/flexible-conversations.md)
 - [用户资源隔离](docs/private-resources.md)
 - [默认 Skill](docs/default-skills.md)
