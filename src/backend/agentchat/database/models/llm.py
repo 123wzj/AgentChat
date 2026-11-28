@@ -14,6 +14,9 @@ class LLMTable(SQLModelSerializable, table=True):
     llm_id: str = Field(default_factory=lambda: uuid4().hex, primary_key=True)
     llm_type: str = Field(default='LLM', description='大模型的类型, 分LLM、Embedding、Rerank')
     model: str = Field(description='模型调用标识')
+    context_window: int = 256000
+    input_limit: int = 200000
+    max_output_tokens: int = 56000
     show_model: str = Field(default='', max_length=128, description='模型展示名称，留空时展示调用标识')
     base_url: str = Field(description='大模型的base url')
     api_key: str = Field(description='大模型的api key')

@@ -6,7 +6,9 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from typing import List
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
+from uuid import uuid4
+from contextvars import ContextVar
 
 from fastapi import Depends, HTTPException, Request
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
@@ -34,14 +36,21 @@ class CompletionPostprocessingTests(unittest.IsolatedAsyncioTestCase):
 
         self.history = SimpleNamespace(
             get_short_term_messages=AsyncMock(return_value=[]),
-            save_chat_history=AsyncMock(return_value={"first_user": False}),
+            save_chat_history=AsyncMock(return_value={"first_user": False,"history_id":"h","seq":1}),
         )
         self.conversation = SimpleNamespace(
-            resolve_agent=AsyncMock(return_value={"id": "agent", "name": "测试", "system_prompt": "", "enable_memory": True}),
+            resolve_agent=AsyncMock(return_value={"id": "agent", "name": "测试", "system_prompt": "", "enable_memory": True,"memory_read_enabled":True,"memory_write_enabled":True}),
             get_conversation_history_summary=AsyncMock(return_value=""),
             update_conversation_summary=AsyncMock(),
         )
-        ns = dict(globals(), ConversationService=self.conversation, HistoryService=self.history,
+        self.repo = SimpleNamespace(
+            start_run=Mock(return_value={"scope":"user","read_enabled":True,"write_enabled":True,"write_epoch":0}),
+            load_context=Mock(return_value={"context":{"summary":{}},"history":[]}),
+            finish_run=Mock(),heartbeat_run=Mock(return_value=True),
+        )
+        ns = dict(globals(), MemoryRepository=self.repo, MemoryConflict=ValueError,
+                  memory_run=ContextVar("test_run",default=None),canonical=json.dumps,
+                  memory_index=SimpleNamespace(search=AsyncMock(return_value=[])), ConversationService=self.conversation, HistoryService=self.history,
                   AgentConfig=lambda **values: SimpleNamespace(**values), GeneralAgent=Agent,
                   UserPayload=SimpleNamespace, get_login_user=lambda: None, memory_client=object(),
                   search_optional_memory=AsyncMock(return_value=("", True)), store_optional_memory=store_memory,
@@ -61,37 +70,22 @@ class CompletionPostprocessingTests(unittest.IsolatedAsyncioTestCase):
             request=SimpleNamespace(headers={"x-agentchat-protocol": "ag-ui/1.0"}),
         )
 
-    async def test_http_finishes_before_slow_memory_and_summary(self):
-        ended, started, release = asyncio.Event(), asyncio.Event(), asyncio.Event()
-
-        async def slow_memory(*args, **kwargs):
-            started.set()
-            await release.wait()
-
-        response = await self.make_response(slow_memory)
+    async def test_http_finishes_without_per_turn_memory_extraction(self):
+        memory = AsyncMock()
+        response = await self.make_response(memory)
         frames = []
-
         async def send(message):
             if message["type"] == "http.response.body":
                 frames.append(message.get("body", b""))
-                if not message.get("more_body", False):
-                    ended.set()
-
         async def receive():
             await asyncio.Event().wait()
-
-        task = asyncio.create_task(response({"type": "http", "asgi": {"spec_version": "2.4"}}, receive, send))
-        try:
-            await asyncio.wait_for(ended.wait(), 2)
-            await asyncio.wait_for(started.wait(), 2)
-            self.assertIn(b"RUN_FINISHED", b"".join(frames))
-            self.assertEqual(self.history.save_chat_history.await_count, 2)
-            self.assertEqual(self.history.save_chat_history.call_args.kwargs["content"], "回答")
-            self.conversation.update_conversation_summary.assert_not_awaited()
-        finally:
-            release.set()
-            await asyncio.wait_for(task, 2)
-        self.conversation.update_conversation_summary.assert_awaited_once()
+        await asyncio.wait_for(response({"type":"http","asgi":{"spec_version":"2.4"}},receive,send),2)
+        self.assertIn(b"RUN_FINISHED", b"".join(frames))
+        self.assertEqual(self.history.save_chat_history.await_count,2)
+        self.assertEqual(self.history.save_chat_history.call_args.kwargs["completion_status"],"completed")
+        memory.assert_not_awaited()
+        self.conversation.update_conversation_summary.assert_not_awaited()
+        self.assertEqual(self.repo.finish_run.call_args.args[-1],"completed")
 
     async def test_cancelled_stream_keeps_history_without_postprocessing(self):
         memory = AsyncMock()
@@ -99,7 +93,7 @@ class CompletionPostprocessingTests(unittest.IsolatedAsyncioTestCase):
         while "TEXT_MESSAGE_CONTENT" not in await anext(response.body_iterator):
             pass
         await response.body_iterator.aclose()
-        await response.background()
+        self.assertIsNone(response.background)
         self.assertEqual(self.history.save_chat_history.call_args.kwargs["content"], "回答")
         memory.assert_not_awaited()
         self.conversation.update_conversation_summary.assert_not_awaited()

@@ -40,9 +40,11 @@ async def init_agentchat_system():
 
 
 async def init_database():
-    """根据模型定义创建数据库及表，不执行旧库结构迁移。"""
+    """创建缺失表，并执行已有记忆与上下文字段的版本化迁移。"""
     ensure_database()
     SQLModel.metadata.create_all(engine)
+    from agentchat.database.memory_migration import migrate_memory
+    migrate_memory(engine)
     logger.info("数据库表已就绪：{}", engine.dialect.name)
 
 
@@ -64,6 +66,9 @@ async def _init_default_llm() -> str:
             api_key=settings.api_key,
             base_url=settings.base_url,
             provider=get_provider_from_model(settings.model_name),
+            context_window=settings.context_window,
+            input_limit=settings.input_limit,
+            max_output_tokens=settings.max_output_tokens,
         )
         model = await LLMDao.select_first_llm()
     elif settings.api_key and "**" in settings.api_key:
@@ -81,6 +86,10 @@ async def _init_default_llm() -> str:
             api_key=settings.api_key,
             base_url=settings.base_url,
         )
+    # Capacity is part of the configured system model too. Keep it current even
+    # when only a window setting changes and credentials remain unchanged.
+    await LLMDao.update_llm(model.llm_id, context_window=settings.context_window,
+        input_limit=settings.input_limit, max_output_tokens=settings.max_output_tokens)
     return model.llm_id
 
 

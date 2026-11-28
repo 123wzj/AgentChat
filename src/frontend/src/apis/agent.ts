@@ -11,6 +11,8 @@ export interface AgentCreateRequest {
   system_prompt: string
   knowledge_ids: string[]
   enable_memory: boolean
+  memory_read_enabled?: boolean
+  memory_write_enabled?: boolean
 }
 
 export interface AgentUpdateRequest {
@@ -24,6 +26,8 @@ export interface AgentUpdateRequest {
   system_prompt?: string
   knowledge_ids?: string[]
   enable_memory?: boolean
+  memory_read_enabled?: boolean
+  memory_write_enabled?: boolean
 }
 
 export interface AgentResponse {
@@ -37,6 +41,8 @@ export interface AgentResponse {
   system_prompt: string
   knowledge_ids: string[]
   enable_memory: boolean
+  memory_read_enabled?: boolean
+  memory_write_enabled?: boolean
 }
 
 export interface ApiResponse<T> {

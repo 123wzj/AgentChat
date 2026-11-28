@@ -63,11 +63,13 @@ class ConversationDao:
 
     @classmethod
     async def delete_conversation_by_id(cls, conversation_id: str):
-        """Delete conversation by conversation_id"""
-        async with async_session_getter() as session:
-            statement = delete(ConversationTable).where(ConversationTable.conversation_id == conversation_id)
-            await session.exec(statement)
-            await session.commit()
+        """Remove source history, context and pending work in one transaction."""
+        import asyncio
+        from agentchat.services.memory.repository import MemoryRepository
+        conversation = await cls.select_conversation_by_id(conversation_id)
+        if conversation is None:
+            raise ValueError("会话不存在")
+        return await asyncio.to_thread(MemoryRepository.delete_conversation, conversation.user_id, conversation_id)
 
     @classmethod
     async def check_conversation_iscustom(cls, conversation_id: str):

@@ -1,0 +1,62 @@
+[
+  {
+    "query": "我惯用的编程语言是什么",
+    "value": "Python",
+    "relevant": true,
+    "cosine_distance": 0.46577
+  },
+  {
+    "query": "根据我的求职方向推荐学习内容",
+    "value": "Agent 应用开发",
+    "relevant": true,
+    "cosine_distance": 0.55769
+  },
+  {
+    "query": "这个项目采用什么数据库",
+    "value": "SQLite",
+    "relevant": true,
+    "cosine_distance": 0.45268
+  },
+  {
+    "query": "解释摘要压缩",
+    "value": "医生",
+    "relevant": false,
+    "cosine_distance": 0.65834
+  },
+  {
+    "query": "解释工具调用",
+    "value": "结合源码详细解释",
+    "relevant": true,
+    "cosine_distance": 0.45139
+  },
+  {
+    "query": "今天北京天气怎么样",
+    "value": "喜欢跑步",
+    "relevant": false,
+    "cosine_distance": 0.49019
+  },
+  {
+    "query": "我常用的数据库是什么",
+    "value": "MySQL",
+    "relevant": true,
+    "cosine_distance": 0.36081
+  },
+  {
+    "query": "我想做什么岗位",
+    "value": "Agent 应用开发",
+    "relevant": true,
+    "cosine_distance": 0.55063
+  },
+  {
+    "query": "帮我理解多轮对话",
+    "value": "医生",
+    "relevant": false,
+    "cosine_distance": 0.59153
+  },
+  {
+    "query": "我是什么职业",
+    "value": "医生",
+    "relevant": true,
+    "cosine_distance": 0.42358
+  }
+]

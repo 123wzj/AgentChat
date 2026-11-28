@@ -204,7 +204,9 @@ class SkillAgent:
             )
             return tool_result
 
-        return [add_tool_call_args]
+        from agentchat.services.memory.context import ContextBudgetMiddleware
+        return [add_tool_call_args, ContextBudgetMiddleware(self.chat_model, self.tools,
+                system=self._build_system_prompt(self.get_skill_md() or f"技能名称: {self.skill.name}\n描述: {self.skill.description or '无描述'}"))]
 
     def setup_skill_agent_tools(self):
 
@@ -244,7 +246,8 @@ class SkillAgent:
                 return "没有找到文件"
             return "\n".join(files)
 
-        return [get_file_content, list_skill_files]
+        from agentchat.services.memory.context import result_reader_tool
+        return [get_file_content, list_skill_files, result_reader_tool()]
 
 
     async def ainvoke(self, messages: List[BaseMessage]) -> List[BaseMessage] | str:
@@ -254,7 +257,7 @@ class SkillAgent:
 
         result = await self.react_agent.ainvoke(
             input={"messages": messages},
-            config={"callbacks": [usage_metadata_callback]}
+            config={"callbacks": [usage_metadata_callback], "tags": ["agentchat_internal"]}
         )
         filtered_messages = [
             msg for msg in result["messages"]

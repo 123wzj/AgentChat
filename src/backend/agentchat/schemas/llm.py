@@ -13,6 +13,9 @@ class LLMCreateReq(BaseModel):
     base_url: str
     llm_type: str = "LLM"
     provider: str = "OpenAI"
+    context_window: int = Field(default=256000, ge=1000)
+    input_limit: int = Field(default=200000, ge=1000)
+    max_output_tokens: int = Field(default=56000, ge=1, le=56000)
 
 
 class LLMUpdateReq(BaseModel):
@@ -26,6 +29,9 @@ class LLMUpdateReq(BaseModel):
     base_url: str = None
     llm_type: str = None
     provider: str = None
+    context_window: Optional[int] = Field(default=None, ge=1000)
+    input_limit: Optional[int] = Field(default=None, ge=1000)
+    max_output_tokens: Optional[int] = Field(default=None, ge=1, le=56000)
 
 class LLMDeleteReq(BaseModel):
     """

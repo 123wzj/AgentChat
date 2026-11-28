@@ -9,6 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import List
 from unittest.mock import AsyncMock, patch
+from uuid import uuid4
 
 from agentchat.settings import app_settings
 from fastapi import Depends, HTTPException
@@ -33,6 +34,8 @@ from agentchat.database.dao.history import HistoryDao
 from agentchat.database.models.agent import AgentTable
 from agentchat.database.models.conversation import ConversationTable
 from agentchat.schemas.completion import CompletionReq
+from agentchat.services.memory.context import memory_run
+from agentchat.services.memory.repository import MemoryRepository, MemoryConflict, canonical
 from agentchat.utils.chat_attachments import attachment_events
 from agentchat.utils.contexts import (
     set_agent_name_context,
@@ -74,6 +77,7 @@ class FlexibleConversationTests(unittest.IsolatedAsyncioTestCase):
                 yield session
 
         self.patches = [patch("agentchat.database.dao.agent.session_getter", sync_session),
+                        patch("agentchat.services.memory.repository.session_getter", sync_session),
                         patch("agentchat.database.dao.conversation.async_session_getter", async_session),
                         patch("agentchat.database.dao.history.async_session_getter", async_session),
                         patch("agentchat.database.dao.usage_stats.async_session_getter", async_session),
@@ -237,6 +241,9 @@ class FlexibleConversationTests(unittest.IsolatedAsyncioTestCase):
         from fastapi import Request
         ns = dict(
             Request=Request,
+            asyncio=asyncio, uuid4=uuid4, memory_run=memory_run,
+            MemoryRepository=MemoryRepository, MemoryConflict=MemoryConflict, canonical=canonical,
+            AIMessage=AIMessage,
             BackgroundTask=BackgroundTask,
             protocol_stream=protocol_stream,
             CompletionReq=CompletionReq,

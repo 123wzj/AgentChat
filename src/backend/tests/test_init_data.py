@@ -45,7 +45,8 @@ def startup_database(tmp_path, monkeypatch):
         init_data.app_settings,
         "multi_models",
         SimpleNamespace(chat_model=SimpleNamespace(
-            model_name="qwen-plus", api_key="test-only", base_url="https://example.com/v1"
+            model_name="qwen-plus", api_key="test-only", base_url="https://example.com/v1",
+            context_window=256000, input_limit=200000, max_output_tokens=56000,
         )),
     )
     for module in ("agent", "agent_skill", "llm", "mcp_server", "tool"):

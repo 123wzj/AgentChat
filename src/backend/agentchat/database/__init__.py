@@ -11,6 +11,7 @@ from agentchat.database.models.llm import LLMTable
 from agentchat.database.models.mcp_server import MCPServerStdioTable, MCPServerTable
 from agentchat.database.models.mcp_user_config import MCPUserConfigTable
 from agentchat.database.models.memory_history import MemoryHistoryTable
+from agentchat.database.models.memory import (ConversationContext, MemoryPreference, MemoryItem, MemoryRevision, MemoryJob, ToolResult)
 from agentchat.database.models.message import MessageDownTable, MessageLikeTable
 from agentchat.database.models.register_mcp import RegisterMcpServer
 from agentchat.database.models.register_mcp_tool import RegisterMcpTool

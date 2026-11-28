@@ -139,6 +139,8 @@ export interface AgentFormData {
   knowledge_ids: string[]
   agent_skill_ids: string[]
   enable_memory: boolean
+  memory_read_enabled: boolean
+  memory_write_enabled: boolean
 }
 
 export interface ToolOption {

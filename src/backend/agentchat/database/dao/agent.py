@@ -115,6 +115,10 @@ class AgentDao:
         update_values: dict
     ):
         with session_getter() as session:
+            row = session.exec(select(AgentTable).where(AgentTable.id == agent_id).with_for_update()).first()
+            if row and ((row.enable_memory and update_values.get("enable_memory") is False)
+                        or (row.memory_write_enabled and update_values.get("memory_write_enabled") is False)):
+                update_values = {**update_values, "memory_write_epoch": row.memory_write_epoch + 1}
             statement = (
                 update(AgentTable)
                 .where(AgentTable.id == agent_id)

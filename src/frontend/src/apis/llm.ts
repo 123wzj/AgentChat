@@ -2,6 +2,9 @@ import { request } from "../utils/request"
 
 // 大模型相关接口类型定义
 export interface LLMResponse {
+  context_window?: number
+  input_limit?: number
+  max_output_tokens?: number
   llm_id: string
   model: string
   show_model?: string
@@ -15,6 +18,9 @@ export interface LLMResponse {
 }
 
 export interface CreateLLMRequest {
+  context_window?: number
+  input_limit?: number
+  max_output_tokens?: number
   model: string
   show_model?: string
   api_key: string
@@ -24,6 +30,9 @@ export interface CreateLLMRequest {
 }
 
 export interface UpdateLLMRequest {
+  context_window?: number
+  input_limit?: number
+  max_output_tokens?: number
   llm_id: string
   model?: string
   show_model?: string
@@ -114,4 +123,4 @@ export function searchLLMsAPI(data: { llm_name: string }) {
     method: 'POST',
     data
   })
-} 
+}

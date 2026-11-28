@@ -14,7 +14,7 @@ const loading = ref(false), saving = ref(false), loadError = ref(''), saveError 
 const currentModel = ref<LLMResponse>(), formRef = ref<FormInstance>()
 const isEditing = computed(() => !!modelId.value), official = computed(() => currentModel.value?.user_id === '0')
 const canRenameBuiltin=computed(()=>official.value&&userStore.userInfo?.id==='1')
-const form = reactive<CreateLLMRequest>({ model:'', show_model:'', llm_type:'LLM', provider:'', base_url:'', api_key:'' })
+const form = reactive<CreateLLMRequest>({ model:'', show_model:'', llm_type:'LLM', provider:'', base_url:'', api_key:'', context_window:256000, input_limit:200000, max_output_tokens:56000 })
 const types = [{ value:'LLM', label:'对话模型' },{ value:'Embedding', label:'向量模型' },{ value:'Rerank', label:'重排模型' }]
 const providers = modelProviders
 const rules: FormRules = {
@@ -31,7 +31,7 @@ let requestId = 0
 async function fetchModel() {
   const id = ++requestId, requestedModelId = modelId.value
   loading.value = !!requestedModelId; loadError.value = ''; saveError.value = ''; currentModel.value = undefined
-  Object.assign(form, { model:'', show_model:'', llm_type:'LLM', provider:'', base_url:'', api_key:'' })
+  Object.assign(form, { model:'', show_model:'', llm_type:'LLM', provider:'', base_url:'', api_key:'', context_window:256000, input_limit:200000, max_output_tokens:56000 })
   if (!requestedModelId) return
   try {
     const response = await getVisibleLLMsAPI()
@@ -42,7 +42,7 @@ async function fetchModel() {
     const model = models.find(item => item.llm_id === requestedModelId)
     if (!model) throw new Error('未找到此模型，请返回列表确认')
     currentModel.value = model
-    Object.assign(form, { model:model.model, show_model:model.show_model||'', llm_type:model.llm_type, provider:modelProviderDisplayName(model.provider), base_url:model.base_url, api_key:model.api_key })
+    Object.assign(form, { model:model.model, show_model:model.show_model||'', llm_type:model.llm_type, provider:modelProviderDisplayName(model.provider), base_url:model.base_url, api_key:model.api_key, context_window:model.context_window??256000, input_limit:model.input_limit??200000, max_output_tokens:model.max_output_tokens??56000 })
   } catch (error:any) { if (id === requestId) loadError.value = error.message || '模型信息加载失败，请重试' }
   finally { if (id === requestId) loading.value = false }
 }
@@ -69,7 +69,7 @@ watch(modelId, fetchModel, { immediate:true })
           <h2>基础信息</h2><el-form-item label="展示名称" prop="show_model"><el-input v-model="form.show_model" maxlength="128" show-word-limit placeholder="例如 豆包 Pro，留空使用模型标识"/><p class="field-help">用于模型列表、智能体卡片和模型选择；不影响实际调用。</p></el-form-item><el-form-item label="模型名称 / 标识" prop="model"><el-input :disabled="official" v-model="form.model" placeholder="例如 gpt-4o"/><p class="field-help">填写服务提供方的实际模型标识，用于管理和调用此模型。</p></el-form-item>
           <el-form-item label="模型类型" prop="llm_type"><el-select :disabled="official" v-model="form.llm_type" style="width:100%"><template #prefix><UiIcon :name="form.llm_type === 'LLM' ? 'chat' : form.llm_type === 'Embedding' ? 'layers' : 'chart'"/></template><el-option v-for="type in types" :key="type.value" :label="type.label" :value="type.value"/></el-select><p class="field-help">选择模型的能力类型。</p></el-form-item>
           <el-form-item label="服务提供方" prop="provider"><el-select :disabled="official" v-model="form.provider" filterable allow-create default-first-option style="width:100%" placeholder="选择或输入提供方"><template v-if="form.provider" #prefix><ProviderLogo :provider="form.provider" :base-url="form.base_url"/></template><el-option v-for="provider in providers" :key="provider" :label="provider" :value="provider"><span class="provider-option"><ProviderLogo :provider="provider"/>{{provider}}</span></el-option></el-select><p class="field-help">选择提供方，或输入已有服务对应的名称。</p></el-form-item>
-          <hr><h2>连接配置</h2><el-form-item label="API Base URL" prop="base_url"><el-input :disabled="official" v-model="form.base_url" placeholder="https://api.example.com/v1"/><p class="field-help">模型服务的接口地址，通常以 http(s):// 开头。</p></el-form-item>
+          <template v-if="form.llm_type==='LLM'"><hr><h2>模型容量</h2><p class="field-help">填写服务商或网关确认的实际容量；系统取配置与该容量的较小值。</p><el-form-item label="总窗口 token"><el-input-number :disabled="official" v-model="form.context_window" :min="1000" :step="1000"/></el-form-item><el-form-item label="最大输入 token"><el-input-number :disabled="official" v-model="form.input_limit" :min="1000" :step="1000"/></el-form-item><el-form-item label="最高输出 token"><el-input-number :disabled="official" v-model="form.max_output_tokens" :min="1" :max="56000" :step="1000"/></el-form-item></template><hr><h2>连接配置</h2><el-form-item label="API Base URL" prop="base_url"><el-input :disabled="official" v-model="form.base_url" placeholder="https://api.example.com/v1"/><p class="field-help">模型服务的接口地址，通常以 http(s):// 开头。</p></el-form-item>
           <el-form-item label="API Key" prop="api_key"><el-input :disabled="official" v-model="form.api_key" type="password" show-password autocomplete="off" placeholder="请输入 API Key"/><p class="field-help">用于访问模型服务的密钥。</p></el-form-item>
           <p class="model-notice"><UiIcon name="info"/>{{ official ? (canRenameBuiltin ? '内置模型可修改展示名称，连接配置仅供查看。' : '内置模型由平台维护，当前配置仅供查看。') : '请确保接口地址与模型标识正确。' }}</p>
           <p v-if="saveError" class="save-error" role="alert">{{ saveError }}</p><div class="form-actions"><el-button :disabled="saving" @click="router.push('/model')">{{ official ? '返回' : '取消' }}</el-button><el-button v-if="!official||canRenameBuiltin" type="primary" :loading="saving" @click="saveModel">保存模型</el-button></div>

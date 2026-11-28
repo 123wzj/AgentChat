@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "real_registration_and_login",
+    "user_scope_default",
+    "create_memory_ui",
+    "update_memory_ui_and_version",
+    "revision_history_ui",
+    "write_switch_ui",
+    "delete_memory_ui",
+    "review_confirmation_ui"
+  ],
+  "browser": "158.0.8127.37",
+  "database": "isolated SQLite",
+  "model_calls": 0
+}

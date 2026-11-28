@@ -228,6 +228,12 @@ const routes: RouteRecordRaw[] = [
         component: Profile,
       },
       {
+        path: '/profile/memory',
+        name: 'memory',
+        meta: { current: 'profile' },
+        component: () => import('../pages/profile/memory.vue'),
+      },
+      {
         path: '/mars',
         name: 'mars',
         meta: {

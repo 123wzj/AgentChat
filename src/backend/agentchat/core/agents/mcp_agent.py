@@ -60,7 +60,8 @@ class MCPAgent:
 
     async def setup_mcp_tools(self):
         mcp_tools = await self.mcp_manager.get_mcp_tools()
-        return mcp_tools
+        from agentchat.services.memory.context import result_reader_tool
+        return [*mcp_tools, result_reader_tool()]
 
     async def setup_agent_middlewares(self):
 
@@ -79,7 +80,8 @@ class MCPAgent:
 
             # 针对鉴权的MCP Server需要用户的单独配置，例如飞书、邮箱
             mcp_config = await MCPUserConfigService.get_mcp_user_config(self.user_id, self.mcp_config.mcp_server_id)
-            request.tool_call["args"].update(mcp_config)
+            if request.tool_call["name"] != "read_tool_result":
+                request.tool_call["args"].update(mcp_config)
 
             tool_result = await handler(request)
 
@@ -92,7 +94,8 @@ class MCPAgent:
             )
             return tool_result
 
-        return [add_tool_call_args]
+        from agentchat.services.memory.context import ContextBudgetMiddleware
+        return [add_tool_call_args, ContextBudgetMiddleware(self.chat_model, self.mcp_tools, system=CALL_END_PROMPT)]
 
     def setup_react_agent(self):
         return create_agent(
@@ -105,10 +108,10 @@ class MCPAgent:
 
     async def ainvoke(self, messages: List[BaseMessage]) -> List[BaseMessage] | str:
         """非流式版本"""
-        result = await self.react_agent.ainvoke({"messages": messages})
+        result = await self.react_agent.ainvoke({"messages": messages}, config={"tags": ["agentchat_internal"]})
         messages = []
 
-        for message in result["messages"][:-1]:
+        for message in result["messages"]:
             if not isinstance(message, HumanMessage) and not isinstance(message, SystemMessage):
                 messages.append(message)
         return messages

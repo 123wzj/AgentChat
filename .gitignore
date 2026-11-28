@@ -17,6 +17,8 @@ node_modules/
 # Local backend credentials; the checked-in config.yaml remains a template.
 src/backend/agentchat/config.local*.yaml
 src/backend/data/uploads/
+src/backend/data/memory_index/
+src/backend/data/private_results/
 .venv*/
 *.db
 *.db-shm

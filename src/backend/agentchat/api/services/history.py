@@ -25,7 +25,8 @@ class HistoryService:
         content: str,
         events: List[dict],
         conversation_id: str,
-        token_usage: int = 0
+        token_usage: int = 0,
+        **metadata
     ):
         try:
             return await HistoryDao.create_history(
@@ -33,7 +34,8 @@ class HistoryService:
                 content=content,
                 events=events,
                 conversation_id=conversation_id,
-                token_usage=token_usage
+                token_usage=token_usage,
+                **metadata
             )
         except Exception as err:
             raise ValueError(f"Add history data appear error: {err}")
@@ -119,13 +121,14 @@ class HistoryService:
         await milvus_client.insert(collection_name, chunks)
 
     @classmethod
-    async def save_chat_history(cls, role, content, events, conversation_id, token_usage: int = 0, memory_enable: bool=False):
+    async def save_chat_history(cls, role, content, events, conversation_id, token_usage: int = 0, memory_enable: bool=False, **metadata):
         return await cls.create_history(
             role=role,
             content=content,
             events=events,
             conversation_id=conversation_id,
-            token_usage=token_usage
+            token_usage=token_usage,
+            **metadata
         )
 
         # 目前都已经改成使用Memory功能，历史记录只存数据库中

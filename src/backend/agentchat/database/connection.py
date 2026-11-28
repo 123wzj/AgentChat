@@ -6,6 +6,33 @@ from sqlalchemy import DefaultClause, MetaData, create_engine, event, text
 from sqlalchemy.engine import URL, Engine, make_url
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.pool import StaticPool
+from sqlalchemy.ext.compiler import compiles
+from sqlalchemy.sql.functions import FunctionElement
+
+
+class LocalCurrentTimestamp(FunctionElement):
+    inherit_cache = True
+
+
+class PreciseCurrentTimestamp(LocalCurrentTimestamp):
+    inherit_cache = True
+
+
+@compiles(PreciseCurrentTimestamp, "mysql")
+def precise_mysql_current_timestamp(element, compiler, **kwargs):
+    return "CURRENT_TIMESTAMP(6)"
+
+
+@compiles(PreciseCurrentTimestamp)
+@compiles(LocalCurrentTimestamp)
+def default_current_timestamp(element, compiler, **kwargs):
+    return "CURRENT_TIMESTAMP"
+
+
+@compiles(PreciseCurrentTimestamp, "sqlite")
+@compiles(LocalCurrentTimestamp, "sqlite")
+def sqlite_current_timestamp(element, compiler, **kwargs):
+    return "(datetime('now', '+8 hours'))"
 
 
 @dataclass(frozen=True)
@@ -114,10 +141,12 @@ def configure_sqlite_timestamps(metadata: MetaData) -> None:
     """让 SQLite 的默认时间与原 MySQL 会话的东八区时间保持一致。"""
     for table in metadata.tables.values():
         for column in table.columns:
-            if column.server_default is not None and str(column.server_default.arg).upper() == "CURRENT_TIMESTAMP":
-                column.server_default = DefaultClause(text("(datetime('now', '+8 hours'))"))
-            if column.onupdate is not None and str(column.onupdate.arg).upper() == "CURRENT_TIMESTAMP":
-                column.onupdate.arg = text("datetime('now', '+8 hours')")
+            if (column.server_default is not None and not isinstance(column.server_default.arg, LocalCurrentTimestamp)
+                    and str(column.server_default.arg).upper() == "CURRENT_TIMESTAMP"):
+                column.server_default = DefaultClause(LocalCurrentTimestamp())
+            if (column.onupdate is not None and not isinstance(column.onupdate.arg, LocalCurrentTimestamp)
+                    and str(column.onupdate.arg).upper() == "CURRENT_TIMESTAMP"):
+                column.onupdate.arg = LocalCurrentTimestamp()
 
 
 def ensure_database(url: URL) -> None:

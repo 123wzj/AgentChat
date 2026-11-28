@@ -121,7 +121,6 @@ class ConversationService:
         """Delete conversation and its history"""
         try:
             await ConversationDao.delete_conversation_by_id(conversation_id=conversation_id)
-            await HistoryDao.delete_history_by_conversation_id(conversation_id=conversation_id)
         except Exception as err:
             raise ValueError(f"Delete Conversation Appear Error: {err}")
 

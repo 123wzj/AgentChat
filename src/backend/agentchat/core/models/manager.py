@@ -8,6 +8,11 @@ from agentchat.settings import app_settings
 from agentchat.utils.logging import register_log_secrets
 
 
+def model_capacity(config):
+    return {key: getattr(config, key) for key in ("context_window", "input_limit", "max_output_tokens")
+            if getattr(config, key, None) is not None}
+
+
 class ModelManager:
 
     @classmethod
@@ -17,6 +22,7 @@ class ModelManager:
         return ChatOpenAI(
             stream_usage=True,
             model=tool_call_model.model_name,
+            metadata={"agentchat_capacity": model_capacity(tool_call_model)},
             api_key=tool_call_model.api_key,
             base_url=tool_call_model.base_url
         )
@@ -28,6 +34,7 @@ class ModelManager:
         return ChatOpenAI(
             stream_usage=True,
             model=chat_model.model_name,
+            metadata={"agentchat_capacity": model_capacity(chat_model)},
             api_key=chat_model.api_key,
             base_url=chat_model.base_url
         )
@@ -72,6 +79,7 @@ class ModelManager:
         return ChatOpenAI(
             stream_usage=True,
             model=user_model.get("model"),
+            metadata={"agentchat_capacity": {key: user_model[key] for key in ("context_window", "input_limit", "max_output_tokens") if user_model.get(key) is not None}},
             api_key=user_model.get("api_key"),
             base_url=user_model.get("base_url")
         )

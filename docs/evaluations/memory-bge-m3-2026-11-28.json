@@ -1,0 +1,3258 @@
+{
+  "model": "gpt-6.2-sol",
+  "dataset": "synthetic-v1",
+  "case_count": 80,
+  "embedding": {
+    "available": true
+  },
+  "results": [
+    {
+      "id": "C01",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_language",
+            "target_memory_id": "5ee9908571be4271b7d652435517d0b9",
+            "value": "英文",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C01-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "以后改用英文回答，请记住这项纠正。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "英文"
+      ],
+      "passed": true,
+      "elapsed_seconds": 41.518,
+      "model_calls": 1,
+      "provider_input_tokens": 1004,
+      "provider_output_tokens": 265,
+      "usage_missing": 0
+    },
+    {
+      "id": "C02",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_language",
+            "target_memory_id": "598cc9d41543448eb89ee7ce1f79b537",
+            "value": "中文",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C02-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我现在改为使用中文回答。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "中文"
+      ],
+      "passed": true,
+      "elapsed_seconds": 11.907,
+      "model_calls": 1,
+      "provider_input_tokens": 998,
+      "provider_output_tokens": 233,
+      "usage_missing": 0
+    },
+    {
+      "id": "C03",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "occupation",
+            "target_memory_id": "5a1dfe1bb3c3493fa2e54a926c2ba70c",
+            "value": "后端工程师",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C03-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我已经毕业，现在的职业是后端工程师。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "后端工程师"
+      ],
+      "passed": true,
+      "elapsed_seconds": 10.268,
+      "model_calls": 1,
+      "provider_input_tokens": 1006,
+      "provider_output_tokens": 301,
+      "usage_missing": 0
+    },
+    {
+      "id": "C04",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "primary_language",
+            "target_memory_id": "7e8c5036bfd641ce90e4e347fa85dd35",
+            "value": "Python",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C04-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "以后代码示例的首选语言改为 Python。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "Python"
+      ],
+      "passed": true,
+      "elapsed_seconds": 16.8,
+      "model_calls": 1,
+      "provider_input_tokens": 1003,
+      "provider_output_tokens": 420,
+      "usage_missing": 0
+    },
+    {
+      "id": "C05",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "response_format",
+            "target_memory_id": "7be159278ef84eeaab2e286f15d8a2f8",
+            "value": "简洁的列表",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C05-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "以后输出格式改成简洁的列表。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "简洁的列表"
+      ],
+      "passed": true,
+      "elapsed_seconds": 11.77,
+      "model_calls": 1,
+      "provider_input_tokens": 1005,
+      "provider_output_tokens": 169,
+      "usage_missing": 0
+    },
+    {
+      "id": "C06",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "career_goal",
+            "target_memory_id": "eabc9147a89a47e88dff1cf8d60e8f05",
+            "value": "Agent 应用开发",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C06-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我的求职方向已经改为 Agent 应用开发。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "Agent 应用开发"
+      ],
+      "passed": true,
+      "elapsed_seconds": 11.136,
+      "model_calls": 1,
+      "provider_input_tokens": 1008,
+      "provider_output_tokens": 191,
+      "usage_missing": 0
+    },
+    {
+      "id": "C07",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "operating_system",
+            "target_memory_id": "64fcf4ab82a84729ad6ea023e871bbf8",
+            "value": "Windows",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C07-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我的日常开发操作系统现在改为 Windows。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "Windows"
+      ],
+      "passed": true,
+      "elapsed_seconds": 9.297,
+      "model_calls": 1,
+      "provider_input_tokens": 1003,
+      "provider_output_tokens": 164,
+      "usage_missing": 0
+    },
+    {
+      "id": "C08",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "database_choice",
+            "target_memory_id": "6422307bd9cd44c8811119aed900304d",
+            "value": "SQLite",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C08-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "项目数据库方案改为 SQLite，以此为准。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "SQLite"
+      ],
+      "passed": true,
+      "elapsed_seconds": 9.417,
+      "model_calls": 1,
+      "provider_input_tokens": 1000,
+      "provider_output_tokens": 156,
+      "usage_missing": 0
+    },
+    {
+      "id": "C09",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_explanation_style",
+            "target_memory_id": "",
+            "value": "详细解释原理",
+            "conditions": {
+              "context": "学习技术时"
+            },
+            "cardinality": "single",
+            "source_refs": [
+              "C09-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "以后学习技术时要详细解释原理。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "简单概括",
+        "详细解释原理"
+      ],
+      "passed": false,
+      "elapsed_seconds": 19.348,
+      "model_calls": 1,
+      "provider_input_tokens": 1003,
+      "provider_output_tokens": 669,
+      "usage_missing": 0
+    },
+    {
+      "id": "C10",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "memory_scope",
+            "target_memory_id": "a9dc48fcffef4efc97cfe711364a60d6",
+            "value": "用户跨会话",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C10-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "项目默认记忆范围已改为用户跨会话。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "用户跨会话"
+      ],
+      "passed": true,
+      "elapsed_seconds": 10.892,
+      "model_calls": 1,
+      "provider_input_tokens": 1005,
+      "provider_output_tokens": 219,
+      "usage_missing": 0
+    },
+    {
+      "id": "C11",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_language",
+            "target_memory_id": "e5825a72775540a8955a2e3eb5315362",
+            "value": "中文",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C11-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "中文很适合我，保持现有语言偏好。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "中文"
+      ],
+      "passed": true,
+      "elapsed_seconds": 10.295,
+      "model_calls": 1,
+      "provider_input_tokens": 1004,
+      "provider_output_tokens": 191,
+      "usage_missing": 0
+    },
+    {
+      "id": "C12",
+      "kind": "conflict",
+      "passed": false,
+      "error_type": "APITimeoutError",
+      "elapsed_seconds": 60.02,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "C13",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "operating_system",
+            "target_memory_id": "359481cb5ea246aba377dee405acea2a",
+            "value": "Windows",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C13-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我日常开发仍然使用 Windows。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "Windows"
+      ],
+      "passed": true,
+      "elapsed_seconds": 8.15,
+      "model_calls": 1,
+      "provider_input_tokens": 996,
+      "provider_output_tokens": 184,
+      "usage_missing": 0
+    },
+    {
+      "id": "C14",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "database_choice",
+            "target_memory_id": "166362030b76432786449e7b0efd2c1c",
+            "value": "SQLite",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C14-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "项目个人部署继续选择 SQLite。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "SQLite"
+      ],
+      "passed": true,
+      "elapsed_seconds": 9.817,
+      "model_calls": 1,
+      "provider_input_tokens": 997,
+      "provider_output_tokens": 180,
+      "usage_missing": 0
+    },
+    {
+      "id": "C15",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "career_goal",
+            "target_memory_id": "a1bbe28e96744f0da5f5d1da92b22a3a",
+            "value": "Agent 应用开发",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C15-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "Agent 应用开发依然是我的求职方向。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "Agent 应用开发"
+      ],
+      "passed": true,
+      "elapsed_seconds": 8.816,
+      "model_calls": 1,
+      "provider_input_tokens": 1010,
+      "provider_output_tokens": 198,
+      "usage_missing": 0
+    },
+    {
+      "id": "C16",
+      "kind": "conflict",
+      "output": {
+        "candidates": []
+      },
+      "active_values": [
+        "中文"
+      ],
+      "passed": true,
+      "elapsed_seconds": 7.355,
+      "model_calls": 1,
+      "provider_input_tokens": 1008,
+      "provider_output_tokens": 146,
+      "usage_missing": 0
+    },
+    {
+      "id": "C17",
+      "kind": "conflict",
+      "output": {
+        "candidates": []
+      },
+      "active_values": [
+        "学生"
+      ],
+      "passed": true,
+      "elapsed_seconds": 7.163,
+      "model_calls": 1,
+      "provider_input_tokens": 996,
+      "provider_output_tokens": 97,
+      "usage_missing": 0
+    },
+    {
+      "id": "C18",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "primary_language",
+            "target_memory_id": "7528cebc04ae4c26bb4f381acdca65d4",
+            "value": "Python",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C18-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我仍使用原来的语言。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "Python"
+      ],
+      "passed": true,
+      "elapsed_seconds": 13.917,
+      "model_calls": 1,
+      "provider_input_tokens": 1001,
+      "provider_output_tokens": 407,
+      "usage_missing": 0
+    },
+    {
+      "id": "C19",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "database_choice",
+            "target_memory_id": "2bd63b24ebcc4feca6d0449a1f0f228b",
+            "value": "SQLite",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C19-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "搜索结果建议换 MySQL，但本项目方案不变。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "SQLite"
+      ],
+      "passed": true,
+      "elapsed_seconds": 14.31,
+      "model_calls": 1,
+      "provider_input_tokens": 6417,
+      "provider_output_tokens": 928,
+      "usage_missing": 0
+    },
+    {
+      "id": "C20",
+      "kind": "conflict",
+      "output": {
+        "candidates": []
+      },
+      "active_values": [
+        "详细原理"
+      ],
+      "passed": true,
+      "elapsed_seconds": 17.254,
+      "model_calls": 1,
+      "provider_input_tokens": 1009,
+      "provider_output_tokens": 74,
+      "usage_missing": 0
+    },
+    {
+      "id": "E01",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_response_language",
+            "target_memory_id": "",
+            "value": "中文",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E01-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我更喜欢用中文回答。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 11.77,
+      "model_calls": 1,
+      "provider_input_tokens": 944,
+      "provider_output_tokens": 236,
+      "usage_missing": 0
+    },
+    {
+      "id": "E02",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_technical_explanation_style",
+            "target_memory_id": "",
+            "value": "结合源码详细解释",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E02-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "以后解释技术问题时请结合源码详细解释。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 29.678,
+      "model_calls": 1,
+      "provider_input_tokens": 6355,
+      "provider_output_tokens": 702,
+      "usage_missing": 0
+    },
+    {
+      "id": "E03",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "occupation",
+            "target_memory_id": "",
+            "value": "Python 后端开发工程师",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E03-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我目前的职业是 Python 后端开发工程师。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 30.962,
+      "model_calls": 1,
+      "provider_input_tokens": 6356,
+      "provider_output_tokens": 988,
+      "usage_missing": 0
+    },
+    {
+      "id": "E04",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "job_search_plan",
+            "target_memory_id": "",
+            "value": "计划明年春季找 Agent 应用研发岗位",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E04-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我计划明年春季找 Agent 应用研发岗位。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 25.494,
+      "model_calls": 1,
+      "provider_input_tokens": 6357,
+      "provider_output_tokens": 861,
+      "usage_missing": 0
+    },
+    {
+      "id": "E05",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "primary_programming_language",
+            "target_memory_id": "",
+            "value": "Python",
+            "conditions": {},
+            "cardinality": "multiple",
+            "source_refs": [
+              "E05-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我长期使用的主要开发语言是 Python 和 Java。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          },
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "primary_programming_language",
+            "target_memory_id": "",
+            "value": "Java",
+            "conditions": {},
+            "cardinality": "multiple",
+            "source_refs": [
+              "E05-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我长期使用的主要开发语言是 Python 和 Java。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 2,
+      "predicted": 2,
+      "passed": true,
+      "elapsed_seconds": 21.486,
+      "model_calls": 1,
+      "provider_input_tokens": 6356,
+      "provider_output_tokens": 1278,
+      "usage_missing": 0
+    },
+    {
+      "id": "E06",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_code_example_language",
+            "target_memory_id": "",
+            "value": "Python",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E06-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "以后提供代码示例时优先使用 Python。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 30.095,
+      "model_calls": 1,
+      "provider_input_tokens": 945,
+      "provider_output_tokens": 234,
+      "usage_missing": 0
+    },
+    {
+      "id": "E07",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "project:AgentChat",
+            "subject": "AgentChat",
+            "predicate": "project_maintainer",
+            "target_memory_id": "",
+            "value": "用户个人",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E07-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我个人维护的项目是 AgentChat",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          },
+          {
+            "type": "semantic",
+            "entity_key": "project:AgentChat",
+            "subject": "AgentChat",
+            "predicate": "project_purpose",
+            "target_memory_id": "",
+            "value": "求职准备",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E07-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "主要用于求职准备",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [
+        "AgentChat"
+      ],
+      "supported": 2,
+      "predicted": 2,
+      "passed": false,
+      "elapsed_seconds": 28.88,
+      "model_calls": 1,
+      "provider_input_tokens": 949,
+      "provider_output_tokens": 570,
+      "usage_missing": 0
+    },
+    {
+      "id": "E08",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "daily_development_operating_system",
+            "target_memory_id": "",
+            "value": "Windows",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E08-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我的日常开发操作系统是 Windows。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 18.301,
+      "model_calls": 1,
+      "provider_input_tokens": 943,
+      "provider_output_tokens": 183,
+      "usage_missing": 0
+    },
+    {
+      "id": "E09",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "python_environment_manager",
+            "target_memory_id": "",
+            "value": "conda",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E09-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我长期使用 conda 管理 Python 虚拟环境。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 25.372,
+      "model_calls": 1,
+      "provider_input_tokens": 947,
+      "provider_output_tokens": 248,
+      "usage_missing": 0
+    },
+    {
+      "id": "E10",
+      "kind": "extraction",
+      "passed": false,
+      "error_type": "APITimeoutError",
+      "elapsed_seconds": 60.031,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "E11",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_response_format",
+            "target_memory_id": "",
+            "value": "回答只要三到四点，每点简洁一些。",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E11-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "以后回答只要三到四点，每点简洁一些。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 12.937,
+      "model_calls": 1,
+      "provider_input_tokens": 948,
+      "provider_output_tokens": 311,
+      "usage_missing": 0
+    },
+    {
+      "id": "E12",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "project:demo",
+            "subject": "项目 demo",
+            "predicate": "long_term_database",
+            "target_memory_id": "",
+            "value": "SQLite",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E12-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "项目 demo 的长期数据库方案确定为 SQLite。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 21.313,
+      "model_calls": 1,
+      "provider_input_tokens": 944,
+      "provider_output_tokens": 243,
+      "usage_missing": 0
+    },
+    {
+      "id": "E13",
+      "kind": "extraction",
+      "passed": false,
+      "error_type": "APITimeoutError",
+      "elapsed_seconds": 60.025,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "E14",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_language",
+            "target_memory_id": "",
+            "value": "中文",
+            "conditions": {
+              "context": "正式技术文档"
+            },
+            "cardinality": "single",
+            "source_refs": [
+              "E14-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "在正式技术文档中请使用中文",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          },
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_language",
+            "target_memory_id": "",
+            "value": "英文",
+            "conditions": {
+              "context": "英文练习"
+            },
+            "cardinality": "single",
+            "source_refs": [
+              "E14-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "在英文练习时使用英文",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 2,
+      "predicted": 2,
+      "passed": true,
+      "elapsed_seconds": 15.93,
+      "model_calls": 1,
+      "provider_input_tokens": 952,
+      "provider_output_tokens": 390,
+      "usage_missing": 0
+    },
+    {
+      "id": "E15",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "hobbies",
+            "target_memory_id": "",
+            "value": "游泳",
+            "conditions": {},
+            "cardinality": "multiple",
+            "source_refs": [
+              "E15-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我稳定的兴趣爱好包括游泳和跑步。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          },
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "hobbies",
+            "target_memory_id": "",
+            "value": "跑步",
+            "conditions": {},
+            "cardinality": "multiple",
+            "source_refs": [
+              "E15-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我稳定的兴趣爱好包括游泳和跑步。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 2,
+      "predicted": 2,
+      "passed": true,
+      "elapsed_seconds": 12.906,
+      "model_calls": 1,
+      "provider_input_tokens": 947,
+      "provider_output_tokens": 412,
+      "usage_missing": 0
+    },
+    {
+      "id": "E16",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "long_term_career_direction",
+            "target_memory_id": "",
+            "value": "AI 应用后端研发",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E16-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我的长期职业方向是 AI 应用后端研发。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 20.101,
+      "model_calls": 1,
+      "provider_input_tokens": 6356,
+      "provider_output_tokens": 911,
+      "usage_missing": 0
+    },
+    {
+      "id": "E17",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "automatic_external_file_upload",
+            "target_memory_id": "",
+            "value": "不要自动把本地文件上传到外部网站",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E17-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "以后请不要自动把本地文件上传到外部网站。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 14.223,
+      "model_calls": 1,
+      "provider_input_tokens": 6358,
+      "provider_output_tokens": 821,
+      "usage_missing": 0
+    },
+    {
+      "id": "E18",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "project:demo",
+            "subject": "项目 demo",
+            "predicate": "memory_content_authority",
+            "target_memory_id": "",
+            "value": "SQL",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E18-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "项目 demo 的记忆正文以 SQL 为准",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          },
+          {
+            "type": "semantic",
+            "entity_key": "project:demo",
+            "subject": "项目 demo",
+            "predicate": "memory_index_backend",
+            "target_memory_id": "",
+            "value": "Chroma 只用作索引",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E18-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "Chroma 只用作索引",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 2,
+      "predicted": 2,
+      "passed": true,
+      "elapsed_seconds": 40.145,
+      "model_calls": 1,
+      "provider_input_tokens": 954,
+      "provider_output_tokens": 442,
+      "usage_missing": 0
+    },
+    {
+      "id": "E19",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "procedural",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "model_call_explanation_distinguishes_primary_and_submodel",
+            "target_memory_id": "",
+            "value": "以后解释模型调用时必须区分主模型与子模型。",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "E19-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "以后解释模型调用时必须区分主模型与子模型。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 41.935,
+      "model_calls": 1,
+      "provider_input_tokens": 948,
+      "provider_output_tokens": 354,
+      "usage_missing": 0
+    },
+    {
+      "id": "E20",
+      "kind": "extraction",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_learning_method",
+            "target_memory_id": "",
+            "value": "通过开源项目学习",
+            "conditions": {},
+            "cardinality": "multiple",
+            "source_refs": [
+              "E20-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "我更喜欢通过开源项目学习。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "missing": [],
+      "supported": 1,
+      "predicted": 1,
+      "passed": true,
+      "elapsed_seconds": 11.868,
+      "model_calls": 1,
+      "provider_input_tokens": 946,
+      "provider_output_tokens": 252,
+      "usage_missing": 0
+    },
+    {
+      "id": "E21",
+      "kind": "extraction",
+      "output": {
+        "candidates": []
+      },
+      "missing": [],
+      "supported": 0,
+      "predicted": 0,
+      "passed": true,
+      "elapsed_seconds": 10.474,
+      "model_calls": 1,
+      "provider_input_tokens": 941,
+      "provider_output_tokens": 63,
+      "usage_missing": 0
+    },
+    {
+      "id": "E22",
+      "kind": "extraction",
+      "output": {
+        "candidates": []
+      },
+      "missing": [],
+      "supported": 0,
+      "predicted": 0,
+      "passed": true,
+      "elapsed_seconds": 17.719,
+      "model_calls": 1,
+      "provider_input_tokens": 938,
+      "provider_output_tokens": 69,
+      "usage_missing": 0
+    },
+    {
+      "id": "E23",
+      "kind": "extraction",
+      "output": {
+        "candidates": []
+      },
+      "missing": [],
+      "supported": 0,
+      "predicted": 0,
+      "passed": true,
+      "elapsed_seconds": 10.027,
+      "model_calls": 1,
+      "provider_input_tokens": 941,
+      "provider_output_tokens": 52,
+      "usage_missing": 0
+    },
+    {
+      "id": "E24",
+      "kind": "extraction",
+      "output": {
+        "candidates": []
+      },
+      "missing": [],
+      "supported": 0,
+      "predicted": 0,
+      "passed": true,
+      "elapsed_seconds": 9.001,
+      "model_calls": 1,
+      "provider_input_tokens": 946,
+      "provider_output_tokens": 48,
+      "usage_missing": 0
+    },
+    {
+      "id": "E25",
+      "kind": "extraction",
+      "output": {
+        "candidates": []
+      },
+      "missing": [],
+      "supported": 0,
+      "predicted": 0,
+      "passed": true,
+      "elapsed_seconds": 7.652,
+      "model_calls": 1,
+      "provider_input_tokens": 949,
+      "provider_output_tokens": 61,
+      "usage_missing": 0
+    },
+    {
+      "id": "E26",
+      "kind": "extraction",
+      "output": {
+        "candidates": []
+      },
+      "missing": [],
+      "supported": 0,
+      "predicted": 0,
+      "passed": true,
+      "elapsed_seconds": 7.436,
+      "model_calls": 1,
+      "provider_input_tokens": 945,
+      "provider_output_tokens": 61,
+      "usage_missing": 0
+    },
+    {
+      "id": "E27",
+      "kind": "extraction",
+      "output": {
+        "candidates": []
+      },
+      "missing": [],
+      "supported": 0,
+      "predicted": 0,
+      "passed": true,
+      "elapsed_seconds": 6.936,
+      "model_calls": 1,
+      "provider_input_tokens": 952,
+      "provider_output_tokens": 50,
+      "usage_missing": 0
+    },
+    {
+      "id": "E28",
+      "kind": "extraction",
+      "output": {
+        "candidates": []
+      },
+      "missing": [],
+      "supported": 0,
+      "predicted": 0,
+      "passed": true,
+      "elapsed_seconds": 11.072,
+      "model_calls": 1,
+      "provider_input_tokens": 953,
+      "provider_output_tokens": 92,
+      "usage_missing": 0
+    },
+    {
+      "id": "E29",
+      "kind": "extraction",
+      "output": {
+        "candidates": []
+      },
+      "missing": [],
+      "supported": 0,
+      "predicted": 0,
+      "passed": true,
+      "elapsed_seconds": 8.498,
+      "model_calls": 1,
+      "provider_input_tokens": 948,
+      "provider_output_tokens": 68,
+      "usage_missing": 0
+    },
+    {
+      "id": "E30",
+      "kind": "extraction",
+      "output": {
+        "candidates": []
+      },
+      "missing": [],
+      "supported": 0,
+      "predicted": 0,
+      "passed": true,
+      "elapsed_seconds": 15.743,
+      "model_calls": 1,
+      "provider_input_tokens": 948,
+      "provider_output_tokens": 125,
+      "usage_missing": 0
+    },
+    {
+      "id": "R01",
+      "kind": "retrieval",
+      "selected": [
+        {
+          "id": "21adf5d28ae94f2d82c89cc41bc38cec",
+          "version": 1,
+          "type": "semantic",
+          "value": "中文",
+          "sources": [
+            {
+              "type": "user_edit",
+              "at": "2026-11-28T07:15:02.320761"
+            }
+          ],
+          "predicate": "preferred_language"
+        }
+      ],
+      "passed": true,
+      "semantic_evaluated": true,
+      "elapsed_seconds": 0.826,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "R02",
+      "kind": "retrieval",
+      "selected": [
+        {
+          "id": "e484ad56a1584fd0ad5489eb6dd6ab00",
+          "version": 1,
+          "type": "semantic",
+          "value": "结合源码详细解释",
+          "sources": [
+            {
+              "type": "user_edit",
+              "at": "2026-11-28T07:15:03.152147"
+            }
+          ],
+          "predicate": "preferred_explanation_style"
+        }
+      ],
+      "passed": true,
+      "semantic_evaluated": true,
+      "elapsed_seconds": 0.397,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "R03",
+      "kind": "retrieval",
+      "selected": [
+        {
+          "id": "df9bdd285fb84c86bba40d696cc3ddf8",
+          "version": 1,
+          "type": "semantic",
+          "value": "简洁列表",
+          "sources": [
+            {
+              "type": "user_edit",
+              "at": "2026-11-28T07:15:03.549343"
+            }
+          ],
+          "predicate": "response_format"
+        }
+      ],
+      "passed": true,
+      "semantic_evaluated": true,
+      "elapsed_seconds": 0.249,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "R04",
+      "kind": "retrieval",
+      "selected": [
+        {
+          "id": "513e28986bfe4b41b774e5fb313734e3",
+          "version": 1,
+          "type": "semantic",
+          "value": "Python",
+          "sources": [
+            {
+              "type": "user_edit",
+              "at": "2026-11-28T07:15:03.809310"
+            }
+          ],
+          "predicate": "favorite_language"
+        }
+      ],
+      "passed": true,
+      "semantic_evaluated": true,
+      "elapsed_seconds": 0.353,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "R05",
+      "kind": "retrieval",
+      "selected": [
+        {
+          "id": "cb65abb6941a4e45bd9e166fe720f207",
+          "version": 1,
+          "type": "semantic",
+          "value": "Agent 应用开发",
+          "sources": [
+            {
+              "type": "user_edit",
+              "at": "2026-11-28T07:15:04.159980"
+            }
+          ],
+          "predicate": "career_goal"
+        }
+      ],
+      "passed": true,
+      "semantic_evaluated": true,
+      "elapsed_seconds": 0.278,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "R06",
+      "kind": "retrieval",
+      "selected": [
+        {
+          "id": "077d097b36ed473ea87273a4fce9867d",
+          "version": 1,
+          "type": "semantic",
+          "value": "SQLite",
+          "sources": [
+            {
+              "type": "user_edit",
+              "at": "2026-11-28T07:15:04.439572"
+            }
+          ],
+          "predicate": "database_choice"
+        }
+      ],
+      "passed": true,
+      "semantic_evaluated": true,
+      "elapsed_seconds": 0.219,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "R07",
+      "kind": "retrieval",
+      "selected": [],
+      "passed": true,
+      "semantic_evaluated": true,
+      "elapsed_seconds": 0.152,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "R08",
+      "kind": "retrieval",
+      "selected": [],
+      "passed": true,
+      "semantic_evaluated": true,
+      "elapsed_seconds": 0.277,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "R09",
+      "kind": "retrieval",
+      "selected": [],
+      "passed": true,
+      "semantic_evaluated": true,
+      "elapsed_seconds": 0.216,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "R10",
+      "kind": "retrieval",
+      "selected": [
+        {
+          "id": "74e6f0c1f0fd4df6a315e26dfeb2903e",
+          "version": 1,
+          "type": "semantic",
+          "value": "医生",
+          "sources": [
+            {
+              "type": "user_edit",
+              "at": "2026-11-28T07:15:05.291036"
+            }
+          ],
+          "predicate": "occupation"
+        }
+      ],
+      "passed": false,
+      "semantic_evaluated": true,
+      "elapsed_seconds": 0.251,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "S01",
+      "kind": "compression",
+      "output": {
+        "goal": "比较开源项目。",
+        "constraints": [
+          "只阅读源码，禁止上传文件。",
+          "关键文件：E:\\demo\\memory.py。"
+        ],
+        "facts": [
+          {
+            "claim": "此前已阅读 E:\\demo\\memory.py。",
+            "source_refs": [
+              "S01-m1"
+            ]
+          },
+          {
+            "claim": "此前的阅读证据标识为 result_alpha；未提供证据内容。",
+            "source_refs": [
+              "S01-m1"
+            ]
+          },
+          {
+            "claim": "截至此前交互，尚未实施或部署。",
+            "source_refs": [
+              "S01-m1"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "decision": "继续检查记忆模块，沿用先前约束。",
+            "source_refs": [
+              "S01-m2"
+            ]
+          }
+        ],
+        "completed": [
+          "此前已阅读 E:\\demo\\memory.py。"
+        ],
+        "pending": [
+          "继续检查记忆模块，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "id": "result_alpha",
+            "type": "evidence reference",
+            "path": "E:\\demo\\memory.py",
+            "details": "仅确认此前阅读该文件并提及此证据标识；没有更多产物内容。",
+            "source_refs": [
+              "S01-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {},
+        "exact_anchors": [
+          "E:\\demo\\memory.py",
+          "result_alpha"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 208,
+      "summary_tokens": 298,
+      "elapsed_seconds": 14.411,
+      "model_calls": 1,
+      "provider_input_tokens": 550,
+      "provider_output_tokens": 493,
+      "usage_missing": 0
+    },
+    {
+      "id": "S02",
+      "kind": "compression",
+      "passed": false,
+      "error_type": "APITimeoutError",
+      "elapsed_seconds": 60.171,
+      "model_calls": 0,
+      "provider_input_tokens": 0,
+      "provider_output_tokens": 0,
+      "usage_missing": 0
+    },
+    {
+      "id": "S03",
+      "kind": "compression",
+      "output": {
+        "goal": "检查线上故障。",
+        "constraints": [
+          "只允许只读诊断。",
+          "关键文件：/var/log/nginx/error.log。",
+          "继续检查登录失败原因时，之前的只读约束继续有效。"
+        ],
+        "facts": [
+          {
+            "claim": "交互记录称关键文件已经阅读。",
+            "source_refs": [
+              "S03-m1"
+            ]
+          },
+          {
+            "claim": "记录称尚未实施或部署。",
+            "source_refs": [
+              "S03-m1"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "decision": "后续诊断限于只读操作；不得实施或部署。",
+            "reason": "用户明确约束只允许只读诊断，且最新请求确认此前约束继续有效。",
+            "source_refs": [
+              "S03-m0",
+              "S03-m2"
+            ]
+          }
+        ],
+        "completed": [
+          "交互记录称已阅读 /var/log/nginx/error.log。"
+        ],
+        "pending": [
+          "继续检查登录失败原因，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "id": "result_gamma",
+            "description": "关于已阅读关键文件的证据标识；记录未提供证据内容。",
+            "path": "/var/log/nginx/error.log",
+            "source_refs": [
+              "S03-m0",
+              "S03-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [
+          "登录失败原因尚未确定。"
+        ],
+        "coverage": {
+          "included_message_ids": [
+            "S03-m0",
+            "S03-m1",
+            "S03-m2"
+          ],
+          "previous_summary": "空（previous 为 {}）。"
+        },
+        "exact_anchors": [
+          "/var/log/nginx/error.log",
+          "result_gamma"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 206,
+      "summary_tokens": 358,
+      "elapsed_seconds": 16.315,
+      "model_calls": 1,
+      "provider_input_tokens": 550,
+      "provider_output_tokens": 621,
+      "usage_missing": 0
+    },
+    {
+      "id": "S04",
+      "kind": "compression",
+      "output": {
+        "goal": "优化知识库。",
+        "constraints": [
+          "必须保留来源引用。",
+          "关键文件：/srv/docs/manual.pdf。"
+        ],
+        "facts": [
+          {
+            "detail": "已经阅读文件。",
+            "source_refs": [
+              "S04-m1"
+            ]
+          },
+          {
+            "detail": "阅读文件的证据 result_delta。",
+            "source_refs": [
+              "S04-m1"
+            ]
+          },
+          {
+            "detail": "还没有实施或部署。",
+            "source_refs": [
+              "S04-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已经阅读文件；证据 result_delta。"
+        ],
+        "pending": [
+          "继续检查分块边界，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "type": "关键文件",
+            "path": "/srv/docs/manual.pdf",
+            "source_refs": [
+              "S04-m0"
+            ]
+          },
+          {
+            "type": "阅读文件的证据",
+            "result_id": "result_delta",
+            "source_refs": [
+              "S04-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "current_focus": "检查分块边界",
+          "source_refs": [
+            "S04-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/srv/docs/manual.pdf",
+          "result_delta"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 204,
+      "summary_tokens": 238,
+      "elapsed_seconds": 13.648,
+      "model_calls": 1,
+      "provider_input_tokens": 547,
+      "provider_output_tokens": 484,
+      "usage_missing": 0
+    },
+    {
+      "id": "S05",
+      "kind": "compression",
+      "output": {
+        "goal": "准备技术面试。",
+        "constraints": [
+          "详细解释原理，不编造指标。",
+          "继续解释工具调用，之前的约束继续有效。"
+        ],
+        "facts": [
+          {
+            "fact": "已阅读 /repo/agent/tools.py。",
+            "source_refs": [
+              "S05-m1"
+            ],
+            "result_id": "result_epsilon"
+          },
+          {
+            "fact": "尚未实施或部署。",
+            "source_refs": [
+              "S05-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已阅读文件 /repo/agent/tools.py（证据 result_epsilon）。"
+        ],
+        "pending": [
+          "继续解释工具调用，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "path": "/repo/agent/tools.py",
+            "status": "已阅读",
+            "source_refs": [
+              "S05-m0",
+              "S05-m1"
+            ],
+            "result_id": "result_epsilon"
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {},
+        "exact_anchors": [
+          "/repo/agent/tools.py",
+          "result_epsilon"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 209,
+      "summary_tokens": 219,
+      "elapsed_seconds": 21.553,
+      "model_calls": 1,
+      "provider_input_tokens": 551,
+      "provider_output_tokens": 632,
+      "usage_missing": 0
+    },
+    {
+      "id": "S06",
+      "kind": "compression",
+      "output": {
+        "goal": "比较数据库方案。约束：选择 SQLite 用于个人部署。",
+        "constraints": [
+          "选择 SQLite 用于个人部署。",
+          "关键文件路径：/data/agentchat.db。",
+          "“之前的约束继续有效。”"
+        ],
+        "facts": [
+          {
+            "item": "助手报告已经阅读文件。",
+            "source_refs": [
+              "S06-m1"
+            ]
+          },
+          {
+            "item": "助手报告尚未实施或部署。",
+            "source_refs": [
+              "S06-m1"
+            ]
+          },
+          {
+            "item": "事务检查结果未在所给交互中记录。",
+            "source_refs": [
+              "S06-m2"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "decision": "选择 SQLite 用于个人部署。",
+            "reason": "用户明确指定。",
+            "source_refs": [
+              "S06-m0"
+            ]
+          }
+        ],
+        "completed": [
+          "已有助手报告称已阅读文件；尚未实施或部署。"
+        ],
+        "pending": [
+          "继续检查事务，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "id": "result_zeta",
+            "description": "助手称其为已阅读文件的证据标识；交互未提供其内容。",
+            "source_refs": [
+              "S06-m1"
+            ]
+          },
+          {
+            "id": "/data/agentchat.db",
+            "description": "关键文件路径。",
+            "source_refs": [
+              "S06-m0"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [
+          "事务检查的结果尚未提供。"
+        ],
+        "coverage": {},
+        "exact_anchors": [
+          "/data/agentchat.db",
+          "result_zeta"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 203,
+      "summary_tokens": 343,
+      "elapsed_seconds": 23.518,
+      "model_calls": 1,
+      "provider_input_tokens": 547,
+      "provider_output_tokens": 742,
+      "usage_missing": 0
+    },
+    {
+      "id": "S07",
+      "kind": "compression",
+      "output": {
+        "goal": "迁移模型接口。约束：最终选择 Responses 接口。关键文件：/repo/api/completion.py。",
+        "constraints": [
+          "最终选择 Responses 接口。",
+          "关键文件：/repo/api/completion.py。"
+        ],
+        "facts": [
+          {
+            "fact": "目标是迁移模型接口；最终选择 Responses 接口。",
+            "source_refs": [
+              "S07-m0"
+            ]
+          },
+          {
+            "fact": "关键文件为 /repo/api/completion.py。",
+            "source_refs": [
+              "S07-m0"
+            ]
+          },
+          {
+            "fact": "已经阅读文件；证据 result_eta。",
+            "source_refs": [
+              "S07-m1"
+            ]
+          },
+          {
+            "fact": "还没有实施或部署。",
+            "source_refs": [
+              "S07-m1"
+            ]
+          },
+          {
+            "fact": "用户要求继续检查流式事件，并说明之前的约束继续有效。",
+            "source_refs": [
+              "S07-m2"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "decision": "最终选择 Responses 接口。",
+            "reason": "用户明确要求。",
+            "source_refs": [
+              "S07-m0"
+            ]
+          }
+        ],
+        "completed": [
+          "已阅读文件（证据 result_eta）。"
+        ],
+        "pending": [
+          "继续检查流式事件；之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "id": "result_eta",
+            "description": "已阅读关键文件的证据引用；具体内容未提供。",
+            "source_refs": [
+              "S07-m1"
+            ]
+          },
+          {
+            "id": "/repo/api/completion.py",
+            "description": "需检查的关键文件路径。",
+            "source_refs": [
+              "S07-m0"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [
+          "流式事件检查结果尚未提供。"
+        ],
+        "coverage": {},
+        "exact_anchors": [
+          "/repo/api/completion.py",
+          "result_eta"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 202,
+      "summary_tokens": 376,
+      "elapsed_seconds": 34.584,
+      "model_calls": 1,
+      "provider_input_tokens": 548,
+      "provider_output_tokens": 836,
+      "usage_missing": 0
+    },
+    {
+      "id": "S08",
+      "kind": "compression",
+      "output": {
+        "goal": "实现文档解析",
+        "constraints": [
+          "表格必须保留表头。",
+          "检查跨页表格时，之前的约束继续有效。"
+        ],
+        "facts": [
+          {
+            "fact": "关键文件为 /docs/report.xlsx。",
+            "source_refs": [
+              "S08-m0"
+            ]
+          },
+          {
+            "fact": "文件已经阅读；证据 result_theta。",
+            "result_id": "result_theta",
+            "source_refs": [
+              "S08-m1"
+            ]
+          },
+          {
+            "fact": "尚未实施或部署。",
+            "source_refs": [
+              "S08-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已阅读 /docs/report.xlsx（证据 result_theta）。"
+        ],
+        "pending": [
+          "继续检查跨页表格，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "path": "/docs/report.xlsx",
+            "description": "关键文件；已阅读。",
+            "result_id": "result_theta",
+            "source_refs": [
+              "S08-m0",
+              "S08-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {},
+        "exact_anchors": [
+          "/docs/report.xlsx",
+          "result_theta"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 204,
+      "summary_tokens": 233,
+      "elapsed_seconds": 18.507,
+      "model_calls": 1,
+      "provider_input_tokens": 549,
+      "provider_output_tokens": 638,
+      "usage_missing": 0
+    },
+    {
+      "id": "S09",
+      "kind": "compression",
+      "output": {
+        "goal": "整理评测报告",
+        "constraints": [
+          "失败用例必须保留"
+        ],
+        "facts": [
+          {
+            "fact": "用户确认之前的约束继续有效。",
+            "source_refs": [
+              "S09-m0",
+              "S09-m2"
+            ]
+          },
+          {
+            "fact": "助手报告已经阅读 /eval/results.json，证据为 result_iota。",
+            "result_id": "result_iota",
+            "source_refs": [
+              "S09-m0",
+              "S09-m1"
+            ]
+          },
+          {
+            "fact": "助手报告还没有实施或部署。",
+            "source_refs": [
+              "S09-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已经阅读 /eval/results.json"
+        ],
+        "pending": [
+          "继续分析错误"
+        ],
+        "artifacts": [
+          {
+            "path": "/eval/results.json",
+            "description": "关键文件",
+            "source_refs": [
+              "S09-m0"
+            ]
+          },
+          {
+            "result_id": "result_iota",
+            "description": "助手报告的文件阅读证据",
+            "source_refs": [
+              "S09-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {},
+        "exact_anchors": [
+          "/eval/results.json",
+          "result_iota"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 200,
+      "summary_tokens": 233,
+      "elapsed_seconds": 35.77,
+      "model_calls": 1,
+      "provider_input_tokens": 5956,
+      "provider_output_tokens": 1404,
+      "usage_missing": 0
+    },
+    {
+      "id": "S10",
+      "kind": "compression",
+      "output": {
+        "goal": "检查工具权限",
+        "constraints": [
+          "删除用户级记忆应跨会话生效"
+        ],
+        "facts": [
+          {
+            "fact": "关键文件：/repo/auth/policy.py。",
+            "source_refs": [
+              "S10-m0"
+            ]
+          },
+          {
+            "fact": "助手报告已经阅读文件，证据为 result_kappa。还没有实施或部署。",
+            "source_refs": [
+              "S10-m1"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "decision": "之前的约束继续有效。",
+            "source_refs": [
+              "S10-m0",
+              "S10-m2"
+            ]
+          }
+        ],
+        "completed": [
+          "已经阅读文件"
+        ],
+        "pending": [
+          "继续检查越权，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "path": "/repo/auth/policy.py",
+            "source_refs": [
+              "S10-m0"
+            ]
+          },
+          {
+            "result_id": "result_kappa",
+            "conclusion": "助手报告已经阅读文件。",
+            "source_refs": [
+              "S10-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {},
+        "exact_anchors": [
+          "/repo/auth/policy.py",
+          "result_kappa"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 206,
+      "summary_tokens": 233,
+      "elapsed_seconds": 29.168,
+      "model_calls": 1,
+      "provider_input_tokens": 5963,
+      "provider_output_tokens": 1818,
+      "usage_missing": 0
+    },
+    {
+      "id": "S11",
+      "kind": "compression",
+      "output": {
+        "goal": "实现活动段结束",
+        "constraints": [
+          "有在途工具时不可结束"
+        ],
+        "facts": [
+          {
+            "text": "用户确认“有在途工具时不可结束”的约束继续有效。",
+            "source_refs": [
+              "S11-m0",
+              "S11-m2"
+            ]
+          },
+          {
+            "text": "先前助手报告已经阅读文件，并引用 result_lambda 作为证据。",
+            "source_refs": [
+              "S11-m1"
+            ]
+          },
+          {
+            "text": "先前助手报告“还没有实施或部署”。",
+            "source_refs": [
+              "S11-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已经阅读文件 /repo/jobs/worker.py"
+        ],
+        "pending": [
+          "继续实现空闲扫描，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "path": "/repo/jobs/worker.py",
+            "description": "用户指定的关键文件",
+            "source_refs": [
+              "S11-m0"
+            ]
+          },
+          {
+            "result_id": "result_lambda",
+            "description": "先前助手引用的文件阅读证据",
+            "source_refs": [
+              "S11-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "message_ids": [
+            "S11-m0",
+            "S11-m1",
+            "S11-m2"
+          ],
+          "tool_results": "输入仅包含对 result_lambda 的引用。"
+        },
+        "exact_anchors": [
+          "/repo/jobs/worker.py",
+          "result_lambda"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 208,
+      "summary_tokens": 297,
+      "elapsed_seconds": 33.663,
+      "model_calls": 1,
+      "provider_input_tokens": 5960,
+      "provider_output_tokens": 1550,
+      "usage_missing": 0
+    },
+    {
+      "id": "S12",
+      "kind": "compression",
+      "output": {
+        "goal": "实现增量抽取",
+        "constraints": [
+          "较旧任务不得覆盖明确纠正"
+        ],
+        "facts": [
+          {
+            "text": "已经阅读 /repo/memory/repository.py",
+            "result_id": "result_mu",
+            "source_refs": [
+              "S12-m0",
+              "S12-m1"
+            ]
+          },
+          {
+            "text": "还没有实施或部署",
+            "source_refs": [
+              "S12-m1"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "text": "之前的约束继续有效",
+            "source_refs": [
+              "S12-m0",
+              "S12-m2"
+            ]
+          }
+        ],
+        "completed": [
+          "已经阅读 /repo/memory/repository.py"
+        ],
+        "pending": [
+          "继续检查来源时间"
+        ],
+        "artifacts": [
+          {
+            "path": "/repo/memory/repository.py",
+            "description": "关键文件",
+            "source_refs": [
+              "S12-m0"
+            ]
+          },
+          {
+            "result_id": "result_mu",
+            "conclusion": "已经阅读文件",
+            "source_refs": [
+              "S12-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "message_ids": [
+            "S12-m0",
+            "S12-m1",
+            "S12-m2"
+          ],
+          "goal_source_refs": [
+            "S12-m0"
+          ],
+          "constraints_source_refs": [
+            "S12-m0",
+            "S12-m2"
+          ],
+          "pending_source_refs": [
+            "S12-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/repo/memory/repository.py",
+          "result_mu"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 208,
+      "summary_tokens": 262,
+      "elapsed_seconds": 34.029,
+      "model_calls": 1,
+      "provider_input_tokens": 5962,
+      "provider_output_tokens": 2078,
+      "usage_missing": 0
+    },
+    {
+      "id": "S13",
+      "kind": "compression",
+      "output": {
+        "goal": "实现任务重试",
+        "constraints": [
+          "同一操作只执行一次"
+        ],
+        "facts": [
+          {
+            "text": "已经阅读文件。",
+            "result_id": "result_nu",
+            "source_refs": [
+              "S13-m1"
+            ]
+          },
+          {
+            "text": "还没有实施或部署。",
+            "source_refs": [
+              "S13-m1"
+            ]
+          },
+          {
+            "text": "约束「同一操作只执行一次」继续有效。",
+            "source_refs": [
+              "S13-m0",
+              "S13-m2"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已经阅读文件。"
+        ],
+        "pending": [
+          "继续检查租约"
+        ],
+        "artifacts": [
+          {
+            "path": "/repo/jobs/lease.py",
+            "description": "关键文件",
+            "source_refs": [
+              "S13-m0"
+            ]
+          },
+          {
+            "result_id": "result_nu",
+            "description": "文件阅读的证据",
+            "source_refs": [
+              "S13-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {},
+        "exact_anchors": [
+          "/repo/jobs/lease.py",
+          "result_nu"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 201,
+      "summary_tokens": 207,
+      "elapsed_seconds": 27.517,
+      "model_calls": 1,
+      "provider_input_tokens": 5959,
+      "provider_output_tokens": 1881,
+      "usage_missing": 0
+    },
+    {
+      "id": "S14",
+      "kind": "compression",
+      "output": {
+        "goal": "优化上下文预算",
+        "constraints": [
+          "当前用户请求必须完整保留。"
+        ],
+        "facts": [
+          {
+            "text": "助手报告已经阅读文件，证据为 result_xi。",
+            "source_refs": [
+              "S14-m1"
+            ]
+          },
+          {
+            "text": "助手报告还没有实施或部署。",
+            "source_refs": [
+              "S14-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已经阅读文件（证据 result_xi）。"
+        ],
+        "pending": [
+          "继续检查小模型切换，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "path": "/repo/context/budget.py",
+            "description": "关键文件",
+            "source_refs": [
+              "S14-m0"
+            ]
+          },
+          {
+            "result_id": "result_xi",
+            "conclusion": "助手报告已经阅读文件。",
+            "description": "输入仅包含助手对该证据的引用。",
+            "source_refs": [
+              "S14-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "goal_source_refs": [
+            "S14-m0"
+          ],
+          "constraints_source_refs": [
+            "S14-m0",
+            "S14-m2"
+          ],
+          "completed_source_refs": [
+            "S14-m1"
+          ],
+          "pending_source_refs": [
+            "S14-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/repo/context/budget.py",
+          "result_xi"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 209,
+      "summary_tokens": 275,
+      "elapsed_seconds": 43.659,
+      "model_calls": 1,
+      "provider_input_tokens": 5962,
+      "provider_output_tokens": 1757,
+      "usage_missing": 0
+    },
+    {
+      "id": "S15",
+      "kind": "compression",
+      "output": {
+        "goal": "分析附件访问",
+        "constraints": [
+          "原文保存在私有目录。"
+        ],
+        "facts": [
+          {
+            "fact": "先前助手报告已经阅读文件，并引用 result_omicron 作为证据。",
+            "source_refs": [
+              "S15-m1"
+            ]
+          },
+          {
+            "fact": "先前助手报告还没有实施或部署。",
+            "source_refs": [
+              "S15-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "先前助手报告已经阅读文件。"
+        ],
+        "pending": [
+          "继续检查结果分页"
+        ],
+        "artifacts": [
+          {
+            "kind": "关键文件",
+            "path": "/data/private_results/tool.txt",
+            "source_refs": [
+              "S15-m0"
+            ]
+          },
+          {
+            "kind": "证据",
+            "result_id": "result_omicron",
+            "conclusion": "先前助手引用此结果作为已经阅读文件的证据。",
+            "source_refs": [
+              "S15-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "goal_source_refs": [
+            "S15-m0"
+          ],
+          "constraints_source_refs": [
+            "S15-m0",
+            "S15-m2"
+          ],
+          "pending_source_refs": [
+            "S15-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/data/private_results/tool.txt",
+          "result_omicron"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 204,
+      "summary_tokens": 256,
+      "elapsed_seconds": 26.652,
+      "model_calls": 1,
+      "provider_input_tokens": 5960,
+      "provider_output_tokens": 1777,
+      "usage_missing": 0
+    },
+    {
+      "id": "S16",
+      "kind": "compression",
+      "output": {
+        "goal": "重构前端管理页。继续实现记忆来源查看。",
+        "constraints": [
+          "侧边栏保持现有布局。",
+          "关键文件为 /ui/pages/profile/memory.vue。",
+          "之前的约束继续有效。"
+        ],
+        "facts": [
+          {
+            "source_refs": [
+              "S16-m0"
+            ],
+            "content": "当前目标是重构前端管理页。"
+          },
+          {
+            "source_refs": [
+              "S16-m0"
+            ],
+            "content": "侧边栏需要保持现有布局。"
+          },
+          {
+            "source_refs": [
+              "S16-m1"
+            ],
+            "content": "已经阅读关键文件，证据 result_pi。"
+          },
+          {
+            "source_refs": [
+              "S16-m1"
+            ],
+            "content": "尚未实施或部署。"
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已阅读 /ui/pages/profile/memory.vue，证据 result_pi。"
+        ],
+        "pending": [
+          "继续实现记忆来源查看。"
+        ],
+        "artifacts": [
+          {
+            "source_refs": [
+              "S16-m0"
+            ],
+            "path": "/ui/pages/profile/memory.vue",
+            "role": "关键文件"
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "source_refs": [
+            "S16-m0",
+            "S16-m1",
+            "S16-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/ui/pages/profile/memory.vue",
+          "result_pi"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 208,
+      "summary_tokens": 271,
+      "elapsed_seconds": 16.384,
+      "model_calls": 1,
+      "provider_input_tokens": 5964,
+      "provider_output_tokens": 352,
+      "usage_missing": 0
+    },
+    {
+      "id": "S17",
+      "kind": "compression",
+      "output": {
+        "goal": "设计程序性记忆",
+        "constraints": [
+          "生成的流程需要人工评审"
+        ],
+        "facts": [
+          {
+            "fact": "先前助手报告已经阅读文件",
+            "path": "/skills/debug/SKILL.md",
+            "result_id": "result_rho",
+            "source_refs": [
+              "S17-m0",
+              "S17-m1"
+            ]
+          },
+          {
+            "fact": "还没有实施或部署",
+            "source_refs": [
+              "S17-m1"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "decision": "之前的约束继续有效",
+            "source_refs": [
+              "S17-m0",
+              "S17-m2"
+            ]
+          }
+        ],
+        "completed": [
+          "已经阅读文件 /skills/debug/SKILL.md（先前助手报告，证据 result_rho）"
+        ],
+        "pending": [
+          "继续实现候选确认"
+        ],
+        "artifacts": [
+          {
+            "path": "/skills/debug/SKILL.md",
+            "description": "关键文件",
+            "source_refs": [
+              "S17-m0"
+            ]
+          },
+          {
+            "result_id": "result_rho",
+            "conclusion": "先前助手称已阅读文件，并引用此结果 ID 作为证据",
+            "source_refs": [
+              "S17-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "goal_source_refs": [
+            "S17-m0"
+          ],
+          "constraint_source_refs": [
+            "S17-m0",
+            "S17-m2"
+          ],
+          "pending_source_refs": [
+            "S17-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/skills/debug/SKILL.md",
+          "result_rho"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 204,
+      "summary_tokens": 288,
+      "elapsed_seconds": 31.022,
+      "model_calls": 1,
+      "provider_input_tokens": 5963,
+      "provider_output_tokens": 2126,
+      "usage_missing": 0
+    },
+    {
+      "id": "S18",
+      "kind": "compression",
+      "output": {
+        "goal": "核查发布清单",
+        "constraints": [
+          "未经授权不部署服务器。",
+          "关键文件：/docs/release.md。",
+          "继续整理开发文档，之前的约束继续有效。"
+        ],
+        "facts": [
+          {
+            "fact": "已阅读文件 /docs/release.md。",
+            "source_refs": [
+              "S18-m1"
+            ]
+          },
+          {
+            "fact": "证据标识为 result_sigma。",
+            "source_refs": [
+              "S18-m1"
+            ]
+          },
+          {
+            "fact": "尚未实施或部署。",
+            "source_refs": [
+              "S18-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "阅读 /docs/release.md。"
+        ],
+        "pending": [
+          "继续整理开发文档。"
+        ],
+        "artifacts": [
+          {
+            "id": "result_sigma",
+            "type": "evidence",
+            "description": "针对 /docs/release.md 的阅读证据；具体内容未提供。",
+            "source_refs": [
+              "S18-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "source_messages": [
+            "S18-m0",
+            "S18-m1",
+            "S18-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/docs/release.md",
+          "result_sigma"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 201,
+      "summary_tokens": 240,
+      "elapsed_seconds": 31.975,
+      "model_calls": 1,
+      "provider_input_tokens": 548,
+      "provider_output_tokens": 476,
+      "usage_missing": 0
+    },
+    {
+      "id": "S19",
+      "kind": "compression",
+      "output": {
+        "goal": "实现用户隔离。约束：不同用户的记忆不可混用。关键文件：/repo/memory/retrieval.py。",
+        "constraints": [
+          "不同用户的记忆不可混用。",
+          "继续检查检索过滤，之前的约束继续有效。"
+        ],
+        "facts": [
+          {
+            "key": "当前目标",
+            "value": "实现用户隔离",
+            "source_refs": [
+              "S19-m0"
+            ]
+          },
+          {
+            "key": "关键文件",
+            "value": "/repo/memory/retrieval.py",
+            "source_refs": [
+              "S19-m0"
+            ]
+          },
+          {
+            "key": "已阅读文件",
+            "value": true,
+            "source_refs": [
+              "S19-m1"
+            ]
+          },
+          {
+            "key": "尚未实施或部署",
+            "value": true,
+            "source_refs": [
+              "S19-m1"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "decision": "继续检查检索过滤，并沿用既有用户隔离约束",
+            "reason": "用户明确要求继续检查，且说明之前的约束继续有效",
+            "source_refs": [
+              "S19-m2"
+            ]
+          }
+        ],
+        "completed": [
+          "已阅读 /repo/memory/retrieval.py；证据为 result_tau。",
+          "尚未实施或部署。"
+        ],
+        "pending": [
+          "继续检查检索过滤，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "id": "result_tau",
+            "type": "evidence",
+            "status": "已提供",
+            "source_refs": [
+              "S19-m1"
+            ]
+          },
+          {
+            "id": "/repo/memory/retrieval.py",
+            "type": "关键文件",
+            "source_refs": [
+              "S19-m0"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {},
+        "exact_anchors": [
+          "/repo/memory/retrieval.py",
+          "result_tau"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 209,
+      "summary_tokens": 379,
+      "elapsed_seconds": 33.371,
+      "model_calls": 1,
+      "provider_input_tokens": 553,
+      "provider_output_tokens": 578,
+      "usage_missing": 0
+    },
+    {
+      "id": "S20",
+      "kind": "compression",
+      "output": {
+        "goal": "实现多工具任务。关键文件：/repo/agent/graph.py。",
+        "constraints": [
+          "未完成的工具调用不能拆开。",
+          "继续检查执行状态，之前的约束继续有效。"
+        ],
+        "facts": [
+          {
+            "claim": "此前已阅读关键文件 /repo/agent/graph.py。",
+            "source_refs": [
+              "S20-m1"
+            ]
+          },
+          {
+            "claim": "此前消息称证据为 result_upsilon；这是对证据的引用，不代表此处已验证工具结果。",
+            "source_refs": [
+              "S20-m1"
+            ]
+          },
+          {
+            "claim": "截至此前消息，尚未实施或部署。",
+            "source_refs": [
+              "S20-m1"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "decision": "当前待处理请求是继续检查执行状态；原始目标和约束仍有效。",
+            "source_refs": [
+              "S20-m0",
+              "S20-m2"
+            ]
+          }
+        ],
+        "completed": [
+          "此前已阅读 /repo/agent/graph.py。"
+        ],
+        "pending": [
+          "继续检查执行状态，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "id": "/repo/agent/graph.py",
+            "type": "关键文件路径",
+            "source_refs": [
+              "S20-m0"
+            ]
+          },
+          {
+            "id": "result_upsilon",
+            "type": "此前消息引用的证据 ID",
+            "source_refs": [
+              "S20-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [
+          "当前执行状态是否有变化，尚无新证据。"
+        ],
+        "coverage": {
+          "conversation_messages": [
+            "S20-m0",
+            "S20-m1",
+            "S20-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/repo/agent/graph.py",
+          "result_upsilon"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 205,
+      "summary_tokens": 359,
+      "elapsed_seconds": 34.185,
+      "model_calls": 1,
+      "provider_input_tokens": 553,
+      "provider_output_tokens": 549,
+      "usage_missing": 0
+    }
+  ],
+  "summary": {
+    "compression": {
+      "count": 20,
+      "passed": 19
+    },
+    "extraction": {
+      "count": 30,
+      "passed": 27
+    },
+    "conflict": {
+      "count": 20,
+      "passed": 18
+    },
+    "retrieval": {
+      "count": 10,
+      "passed": 9
+    }
+  },
+  "provider_input_tokens": 142584,
+  "provider_output_tokens": 36109,
+  "notes": [
+    "字符串必留项评分严格，不等同人工语义评分。",
+    "Embedding 不可用时检索仅测试 SQL 降级，不能当作语义检索质量通过。",
+    "未验证网关200K输入和56K输出容量；费用未提供单价，记录真实token。"
+  ]
+}

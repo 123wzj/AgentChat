@@ -1,0 +1,18 @@
+{
+  "available": true,
+  "model": "BAAI/bge-m3",
+  "count": 3,
+  "dimensions": [
+    1024,
+    1024,
+    1024
+  ],
+  "related_cosine": 0.68132,
+  "unrelated_cosine": 0.45017,
+  "elapsed_seconds": 0.499,
+  "usage": {
+    "prompt_tokens": 27,
+    "total_tokens": 27,
+    "completion_tokens": 0
+  }
+}

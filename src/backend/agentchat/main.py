@@ -80,10 +80,18 @@ async def lifespan(app: FastAPI):
     await register_router(app)
     from agentchat.api.services.conversation import ConversationService
     from agentchat.services.mcp.metadata import stop_metadata_tasks
+    from agentchat.services.memory.worker import MemoryWorker
+    from agentchat.services.memory.config import memory_settings, context_settings
+    context_settings()  # Fail at startup on invalid budgets instead of mid-request.
+    memory_worker = MemoryWorker()
+    if memory_settings().enabled:
+        await memory_worker.start()
+    app.state.memory_worker = memory_worker
     print_logo()
 
     yield
 
+    await memory_worker.stop()
     await stop_metadata_tasks()
     await ConversationService.stop_conversation_title_tasks()
     if redis_client is not None:

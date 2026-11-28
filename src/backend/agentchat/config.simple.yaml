@@ -35,3 +35,29 @@ storage:
 rag:
   vector_db:
     mode: "chroma"
+
+# 上下文预算，实际请求同时受模型容量约束。K 使用十进制 token。
+context:
+  context_window: 256000
+  input_limit: 200000
+  output_tokens: 8192  # 可按模型能力提高，最高 56000；不预设网关支持长输出。
+  safety_tokens: 8000
+  trigger_ratio: 0.8
+  target_ratio: 0.4
+  summary_tokens: 6000
+  tool_tokens: 8000
+
+# 长期记忆正文与版本保存到上述 SQL 数据库，Chroma 只保存可重建索引。
+memory:
+  enabled: true
+  idle_seconds: 1200
+  scan_seconds: 60
+  batch_tokens: 16000
+  retrieval_candidates: 20
+  injection_items: 8
+  injection_tokens: 4000
+  relevance_check: true
+  relevance_timeout: 12
+  vector_path: "data/memory_index"
+  collection: "agentchat_memory_v2"
+  result_path: "data/private_results"

@@ -72,7 +72,9 @@ const formData = reactive<AgentFormData>({
   system_prompt: '',
   knowledge_ids: [],
   agent_skill_ids: [],
-  enable_memory: false
+  enable_memory: false,
+  memory_read_enabled: true,
+  memory_write_enabled: true
 })
 
 // 折叠面板状态
@@ -159,7 +161,9 @@ const loadAgent = (agent?: Agent) => {
       system_prompt: agent.system_prompt || '',
       knowledge_ids: processedKnowledgeIds,
       agent_skill_ids: processedAgentSkillIds,
-      enable_memory: agent.enable_memory || false
+      enable_memory: agent.enable_memory || false,
+      memory_read_enabled: agent.memory_read_enabled ?? true,
+      memory_write_enabled: agent.memory_write_enabled ?? true
     })
 
     restoreIdentity()
@@ -199,7 +203,9 @@ const loadAgent = (agent?: Agent) => {
       system_prompt: '',
       knowledge_ids: [],
       agent_skill_ids: [],
-      enable_memory: false
+      enable_memory: false,
+      memory_read_enabled: true,
+      memory_write_enabled: true
     })
     fileList.value = []
     restoreIdentity()
@@ -287,7 +293,9 @@ const saveAgent = async () => {
       system_prompt: formData.system_prompt,
       knowledge_ids: formData.knowledge_ids,
       agent_skill_ids: formData.agent_skill_ids,
-      enable_memory: formData.enable_memory
+      enable_memory: formData.enable_memory,
+      memory_read_enabled: formData.memory_read_enabled,
+      memory_write_enabled: formData.memory_write_enabled
     }
 
     if (isEditing.value) {
@@ -767,7 +775,7 @@ async function applyPromptTemplate(template: typeof promptTemplates[number]) {
       <aside class="configuration">
         <section class="card config-card model-card"><div class="config-heading"><span class="config-icon"><UiIcon name="cube"/></span><div><h2>模型配置</h2><p>选择合适的模型处理任务</p></div></div><el-form-item label="基础模型" prop="llm_id"><el-select v-model="formData.llm_id" filterable :loading="dataLoading.llm" placeholder="选择模型" style="width:100%"><template #prefix><ProviderLogo v-if="selectedModel" class="dropdown-option-logo" :provider="selectedModel.provider" :base-url="selectedModel.base_url"/></template><el-option v-for="llm in llmOptions" :key="llm.llm_id" :value="llm.llm_id" :label="modelDisplayName(llm)"><span class="dropdown-option-row"><ProviderLogo class="dropdown-option-logo" :provider="llm.provider" :base-url="llm.base_url"/><span>{{modelDisplayName(llm)}}</span></span></el-option></el-select></el-form-item><p v-if="!dataLoading.llm && !llmOptions.length" class="empty-model">暂无可用模型，请先添加模型。</p><dl class="model-details"><div><dt>服务提供方</dt><dd>{{ modelProviderDisplayName(selectedModel?.provider) || '—' }}</dd></div><div><dt>模型类型</dt><dd>{{ selectedModel ? (selectedModel.llm_type === 'LLM' ? '对话模型' : selectedModel.llm_type) : '—' }}</dd></div></dl><div class="model-info"><span>使用已连接的模型</span><router-link to="/model">管理模型 →</router-link></div></section>
         <section class="card config-card capability-card"><div class="config-heading"><span class="config-icon"><UiIcon name="tool"/></span><div><h2>能力配置</h2><p>为智能体选择合适的工具和能力</p></div></div><CapabilityPicker v-for="group in capabilityGroups" :key="group.field" v-model="formData[group.field]" :label="group.label" :icon="group.icon" :options="group.options" :loading="group.loading" :manage-path="group.managePath" :error="group.error" @retry="group.retry"/></section>
-        <section class="card config-card memory-card"><div class="config-heading"><span class="config-icon"><UiIcon name="database"/></span><div class="memory-copy"><h2>记忆</h2><p>开启后，智能体可记住对话中的信息</p></div><el-switch v-model="formData.enable_memory" aria-label="启用记忆"/></div></section>
+        <section class="card config-card memory-card"><div class="config-heading"><span class="config-icon"><UiIcon name="database"/></span><div class="memory-copy"><h2>记忆</h2><p>复用当前用户允许的长期记忆</p></div><el-switch v-model="formData.enable_memory" aria-label="启用记忆"/></div><div v-if="formData.enable_memory"><p>读取记忆 <el-switch v-model="formData.memory_read_enabled" aria-label="读取长期记忆"/></p><p>生成记忆 <el-switch v-model="formData.memory_write_enabled" aria-label="生成长期记忆"/></p><p>范围和账号总开关在<router-link to="/profile/memory">记忆设置</router-link>中管理。</p></div></section>
       </aside>
     </el-form>
     <el-dialog v-model="identityPickerOpen" title="智能体图标" width="min(480px, calc(100vw - 32px))" append-to-body><div class="identity-picker"><div class="identity-picker-preview"><AgentIdentity :agent="{ ...formData, logo_url: previewLogo }"/><div><strong>{{ formData.name || '你的智能体' }}</strong><p>不上传图片，也能拥有清晰统一的标识</p></div></div><button type="button" class="auto-identity" :class="{ selected: identityMode === 'auto' }" :disabled="uploadLoading" @click="useAutomaticIcon"><UiIcon name="spark"/>自动匹配图标<span v-if="identityMode === 'auto'">已启用</span></button><label class="field-label">选择图标</label><div class="identity-icons"><button v-for="icon in agentIcons" :key="icon.id" type="button" :class="{ selected: identityMode === 'preset' && chosenIcon === icon.id }" :disabled="uploadLoading" :aria-pressed="identityMode === 'preset' && chosenIcon === icon.id" @click="selectIcon(icon.id)"><img :src="identityUrl(icon.id, identityMode === 'auto' ? autoIdentity.color : chosenColor)" alt=""/><span>{{ icon.label }}</span></button></div><label class="field-label">背景颜色</label><div class="identity-colors"><button v-for="color in agentColors" :key="color.id" type="button" :style="{ background: color.tint, color: color.ink }" :class="{ selected: identityMode !== 'upload' && (identityMode === 'auto' ? autoIdentity.color : chosenColor) === color.id }" :aria-label="color.label" :disabled="uploadLoading" @click="selectColor(color.id)"><UiIcon v-if="identityMode !== 'upload' && (identityMode === 'auto' ? autoIdentity.color : chosenColor) === color.id" name="check"/></button></div><div class="identity-upload-row"><el-upload v-model:file-list="fileList" :show-file-list="false" :auto-upload="false" :on-change="handleFileChange" :on-remove="handleFileRemove" accept="image/png,image/jpeg" :disabled="uploadLoading"><el-button :loading="uploadLoading"><UiIcon name="upload"/>上传自己的图片</el-button></el-upload><span>PNG / JPG · 小于 2MB</span></div><button v-if="identityMode === 'upload'" class="identity-choose" type="button" @click="useAutomaticIcon">移除图片，恢复自动图标</button></div><template #footer><el-button type="primary" :disabled="uploadLoading" @click="identityPickerOpen = false">完成</el-button></template></el-dialog>

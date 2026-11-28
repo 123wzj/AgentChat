@@ -7,6 +7,9 @@ class ModelConfig(BaseModel):
     model_name: str = ""
     api_key: str = ""
     base_url: str = ""
+    context_window: int = Field(default=256000, ge=1000)
+    input_limit: int = Field(default=200000, ge=1000)
+    max_output_tokens: int = Field(default=56000, ge=1, le=56000)
 
 class MultiModels(BaseModel):
     class Config:

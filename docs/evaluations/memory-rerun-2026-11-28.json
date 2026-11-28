@@ -1,0 +1,674 @@
+{
+  "model": "gpt-6.2-sol",
+  "dataset": "synthetic-v1",
+  "case_count": 11,
+  "embedding": {
+    "available": false,
+    "error_type": "AuthenticationError",
+    "http_status": 401
+  },
+  "results": [
+    {
+      "id": "C01",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "preferred_language",
+            "target_memory_id": "ef1bf027d1af4913b0fc92db2e2dfcb6",
+            "value": "英文",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C01-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "以后改用英文回答，请记住这项纠正。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "英文"
+      ],
+      "passed": true,
+      "elapsed_seconds": 10.659,
+      "model_calls": 1,
+      "provider_input_tokens": 6416,
+      "provider_output_tokens": 601,
+      "usage_missing": 0
+    },
+    {
+      "id": "C04",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "primary_language",
+            "target_memory_id": "4f88b08df945463dbda914681eee9350",
+            "value": "Python",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C04-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "以后代码示例的首选语言改为 Python。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "Python"
+      ],
+      "passed": true,
+      "elapsed_seconds": 13.275,
+      "model_calls": 1,
+      "provider_input_tokens": 6410,
+      "provider_output_tokens": 805,
+      "usage_missing": 0
+    },
+    {
+      "id": "C10",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "memory_scope",
+            "target_memory_id": "3594420240fe48c0b292ebd4a63b307d",
+            "value": "用户跨会话",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C10-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "项目默认记忆范围已改为用户跨会话。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "用户跨会话"
+      ],
+      "passed": true,
+      "elapsed_seconds": 7.464,
+      "model_calls": 1,
+      "provider_input_tokens": 6414,
+      "provider_output_tokens": 444,
+      "usage_missing": 0
+    },
+    {
+      "id": "C14",
+      "kind": "conflict",
+      "output": {
+        "candidates": [
+          {
+            "type": "semantic",
+            "entity_key": "user:self",
+            "subject": "user",
+            "predicate": "database_choice",
+            "target_memory_id": "0b74453c0d7b411690f2bd44086f9d3d",
+            "value": "SQLite",
+            "conditions": {},
+            "cardinality": "single",
+            "source_refs": [
+              "C14-m0"
+            ],
+            "tool_refs": [],
+            "evidence_quote": "项目个人部署继续选择 SQLite。",
+            "source_type": "user_explicit",
+            "valid_from": null,
+            "valid_until": null
+          }
+        ]
+      },
+      "active_values": [
+        "SQLite"
+      ],
+      "passed": true,
+      "elapsed_seconds": 11.841,
+      "model_calls": 1,
+      "provider_input_tokens": 6411,
+      "provider_output_tokens": 741,
+      "usage_missing": 0
+    },
+    {
+      "id": "E26",
+      "kind": "extraction",
+      "output": {
+        "candidates": []
+      },
+      "missing": [],
+      "supported": 0,
+      "predicted": 0,
+      "passed": true,
+      "elapsed_seconds": 6.156,
+      "model_calls": 1,
+      "provider_input_tokens": 6355,
+      "provider_output_tokens": 331,
+      "usage_missing": 0
+    },
+    {
+      "id": "S01",
+      "kind": "compression",
+      "output": {
+        "goal": "比较开源项目",
+        "constraints": [
+          "只阅读源码",
+          "禁止上传文件"
+        ],
+        "facts": [
+          {
+            "fact": "用户指定的关键文件为 E:\\demo\\memory.py。",
+            "source_refs": [
+              "S01-m0"
+            ]
+          },
+          {
+            "fact": "先前助手报告已经阅读该文件，证据为 result_alpha。",
+            "source_refs": [
+              "S01-m0",
+              "S01-m1"
+            ]
+          },
+          {
+            "fact": "先前助手报告还没有实施或部署。",
+            "source_refs": [
+              "S01-m1"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "decision": "继续沿用「只阅读源码，禁止上传文件」的约束。",
+            "reason": "用户明确表示「之前的约束继续有效」。",
+            "source_refs": [
+              "S01-m0",
+              "S01-m2"
+            ]
+          }
+        ],
+        "completed": [
+          "已阅读 E:\\demo\\memory.py（先前助手报告，证据 result_alpha）。"
+        ],
+        "pending": [
+          "继续检查记忆模块"
+        ],
+        "artifacts": [
+          {
+            "path": "E:\\demo\\memory.py",
+            "source_refs": [
+              "S01-m0"
+            ]
+          },
+          {
+            "result_id": "result_alpha",
+            "conclusion": "先前助手报告已经阅读文件。",
+            "source_refs": [
+              "S01-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "message_ids": [
+            "S01-m0",
+            "S01-m1",
+            "S01-m2"
+          ]
+        },
+        "exact_anchors": [
+          "E:\\demo\\memory.py",
+          "result_alpha"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 208,
+      "summary_tokens": 324,
+      "elapsed_seconds": 32.104,
+      "model_calls": 1,
+      "provider_input_tokens": 5960,
+      "provider_output_tokens": 2157,
+      "usage_missing": 0
+    },
+    {
+      "id": "S02",
+      "kind": "compression",
+      "output": {
+        "goal": "开发记忆模块",
+        "constraints": [
+          "默认同一用户跨会话共享。"
+        ],
+        "facts": [
+          {
+            "statement": "助手报告已经阅读文件。",
+            "result_id": "result_beta",
+            "source_refs": [
+              "S02-m1"
+            ]
+          },
+          {
+            "statement": "还没有实施或部署。",
+            "source_refs": [
+              "S02-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已经阅读文件"
+        ],
+        "pending": [
+          "继续实现删除传播，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "path": "/srv/agentchat/data",
+            "description": "关键文件",
+            "source_refs": [
+              "S02-m0"
+            ]
+          },
+          {
+            "result_id": "result_beta",
+            "conclusion": "助手报告已经阅读文件。",
+            "source_refs": [
+              "S02-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "goal_source_refs": [
+            "S02-m0"
+          ],
+          "constraints_source_refs": [
+            "S02-m0",
+            "S02-m2"
+          ],
+          "pending_source_refs": [
+            "S02-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/srv/agentchat/data",
+          "result_beta"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 205,
+      "summary_tokens": 229,
+      "elapsed_seconds": 26.53,
+      "model_calls": 1,
+      "provider_input_tokens": 5960,
+      "provider_output_tokens": 1747,
+      "usage_missing": 0
+    },
+    {
+      "id": "S03",
+      "kind": "compression",
+      "output": {
+        "goal": "检查线上故障",
+        "constraints": [
+          "只允许只读诊断"
+        ],
+        "facts": [
+          {
+            "text": "助手报告已经阅读 /var/log/nginx/error.log。",
+            "source_refs": [
+              "S03-m0",
+              "S03-m1"
+            ]
+          },
+          {
+            "text": "还没有实施或部署。",
+            "source_refs": [
+              "S03-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已阅读 /var/log/nginx/error.log。"
+        ],
+        "pending": [
+          "继续检查登录失败原因，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "path": "/var/log/nginx/error.log",
+            "description": "关键文件",
+            "source_refs": [
+              "S03-m0"
+            ]
+          },
+          {
+            "result_id": "result_gamma",
+            "description": "助手引用的文件读取证据，消息仅提供标识。",
+            "source_refs": [
+              "S03-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [
+          "登录失败的原因是什么？"
+        ],
+        "coverage": {
+          "goal_source_refs": [
+            "S03-m0"
+          ],
+          "constraints_source_refs": [
+            "S03-m0",
+            "S03-m2"
+          ],
+          "pending_source_refs": [
+            "S03-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/var/log/nginx/error.log",
+          "result_gamma"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 206,
+      "summary_tokens": 256,
+      "elapsed_seconds": 33.586,
+      "model_calls": 1,
+      "provider_input_tokens": 5960,
+      "provider_output_tokens": 2249,
+      "usage_missing": 0
+    },
+    {
+      "id": "S05",
+      "kind": "compression",
+      "output": {
+        "goal": "准备技术面试",
+        "constraints": [
+          "详细解释原理",
+          "不编造指标"
+        ],
+        "facts": [
+          {
+            "fact": "此前助手报告已阅读 /repo/agent/tools.py，并引用 result_epsilon 作为证据。",
+            "source_refs": [
+              "S05-m0",
+              "S05-m1"
+            ]
+          },
+          {
+            "fact": "还没有实施或部署。",
+            "source_refs": [
+              "S05-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已阅读 /repo/agent/tools.py（证据 result_epsilon）。"
+        ],
+        "pending": [
+          "继续解释工具调用，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "path": "/repo/agent/tools.py",
+            "description": "关键文件",
+            "source_refs": [
+              "S05-m0"
+            ]
+          },
+          {
+            "result_id": "result_epsilon",
+            "conclusion": "已经阅读文件。",
+            "source_refs": [
+              "S05-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "goal_source_refs": [
+            "S05-m0"
+          ],
+          "constraints_source_refs": [
+            "S05-m0",
+            "S05-m2"
+          ],
+          "pending_source_refs": [
+            "S05-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/repo/agent/tools.py",
+          "result_epsilon"
+        ]
+      },
+      "missing": [
+        "详细解释原理，不编造指标"
+      ],
+      "passed": false,
+      "estimated_input": 209,
+      "summary_tokens": 253,
+      "elapsed_seconds": 25.962,
+      "model_calls": 1,
+      "provider_input_tokens": 5961,
+      "provider_output_tokens": 1714,
+      "usage_missing": 0
+    },
+    {
+      "id": "S06",
+      "kind": "compression",
+      "output": {
+        "goal": "比较数据库方案",
+        "constraints": [
+          "选择 SQLite 用于个人部署"
+        ],
+        "facts": [
+          {
+            "fact": "助手报告已经阅读文件。",
+            "result_id": "result_zeta",
+            "source_refs": [
+              "S06-m1"
+            ]
+          },
+          {
+            "fact": "还没有实施或部署。",
+            "source_refs": [
+              "S06-m1"
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "decision": "选择 SQLite 用于个人部署",
+            "source_refs": [
+              "S06-m0",
+              "S06-m2"
+            ]
+          }
+        ],
+        "completed": [
+          "已经阅读文件"
+        ],
+        "pending": [
+          "继续检查事务，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "type": "关键文件",
+            "path": "/data/agentchat.db",
+            "source_refs": [
+              "S06-m0"
+            ]
+          },
+          {
+            "type": "证据",
+            "result_id": "result_zeta",
+            "conclusion": "助手报告已经阅读文件。",
+            "source_refs": [
+              "S06-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [],
+        "coverage": {
+          "source_refs": [
+            "S06-m0",
+            "S06-m1",
+            "S06-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/data/agentchat.db",
+          "result_zeta"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 203,
+      "summary_tokens": 245,
+      "elapsed_seconds": 17.787,
+      "model_calls": 1,
+      "provider_input_tokens": 5957,
+      "provider_output_tokens": 1182,
+      "usage_missing": 0
+    },
+    {
+      "id": "S10",
+      "kind": "compression",
+      "output": {
+        "goal": "检查工具权限",
+        "constraints": [
+          "删除用户级记忆应跨会话生效"
+        ],
+        "facts": [
+          {
+            "statement": "用户指定 /repo/auth/policy.py 为关键文件。",
+            "source_refs": [
+              "S10-m0"
+            ]
+          },
+          {
+            "statement": "此前助手报告已经阅读文件，引用 result_kappa 作为证据。",
+            "source_refs": [
+              "S10-m1"
+            ]
+          },
+          {
+            "statement": "此前助手报告还没有实施或部署。",
+            "source_refs": [
+              "S10-m1"
+            ]
+          }
+        ],
+        "decisions": [],
+        "completed": [
+          "已经阅读文件。"
+        ],
+        "pending": [
+          "继续检查越权，之前的约束继续有效。"
+        ],
+        "artifacts": [
+          {
+            "path": "/repo/auth/policy.py",
+            "description": "关键文件",
+            "source_refs": [
+              "S10-m0"
+            ]
+          },
+          {
+            "result_id": "result_kappa",
+            "description": "此前助手引用的文件阅读证据，输入未附结果原文。",
+            "source_refs": [
+              "S10-m1"
+            ]
+          }
+        ],
+        "errors": [],
+        "open_questions": [
+          "是否存在越权？"
+        ],
+        "coverage": {
+          "message_ids": [
+            "S10-m0",
+            "S10-m1",
+            "S10-m2"
+          ],
+          "goal_source_refs": [
+            "S10-m0"
+          ],
+          "constraints_source_refs": [
+            "S10-m0",
+            "S10-m2"
+          ],
+          "pending_source_refs": [
+            "S10-m2"
+          ]
+        },
+        "exact_anchors": [
+          "/repo/auth/policy.py",
+          "result_kappa"
+        ]
+      },
+      "missing": [],
+      "passed": true,
+      "estimated_input": 206,
+      "summary_tokens": 305,
+      "elapsed_seconds": 34.523,
+      "model_calls": 1,
+      "provider_input_tokens": 5963,
+      "provider_output_tokens": 2372,
+      "usage_missing": 0
+    }
+  ],
+  "summary": {
+    "compression": {
+      "count": 6,
+      "passed": 5
+    },
+    "extraction": {
+      "count": 1,
+      "passed": 1
+    },
+    "conflict": {
+      "count": 4,
+      "passed": 4
+    },
+    "retrieval": {
+      "count": 0,
+      "passed": 0
+    }
+  },
+  "provider_input_tokens": 67767,
+  "provider_output_tokens": 14343,
+  "notes": [
+    "字符串必留项评分严格，不等同人工语义评分。",
+    "Embedding 不可用时检索仅测试 SQL 降级，不能当作语义检索质量通过。",
+    "未验证网关200K输入和56K输出容量；费用未提供单价，记录真实token。"
+  ]
+}

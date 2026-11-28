@@ -14,6 +14,7 @@ from agentchat.api.v1 import (
     mcp_server,
     mcp_user_config,
     message,
+    memory,
     register_mcp,
     register_mcp_completion,
     register_task,
@@ -26,6 +27,7 @@ from agentchat.api.v1 import (
 )
 
 api_v1_router = APIRouter(prefix="/api/v1")
+api_v1_router.include_router(memory.router)
 
 api_v1_router.include_router(completion.router)
 api_v1_router.include_router(conversation.router)

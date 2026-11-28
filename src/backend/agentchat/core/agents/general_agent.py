@@ -57,6 +57,8 @@ class AgentConfig(BaseModel):
     agent_skill_ids: List[str]
     system_prompt: str
     enable_memory: bool = False
+    memory_read_enabled: bool = True
+    memory_write_enabled: bool = True
     name: str = None
 
 
@@ -93,7 +95,7 @@ class EmitEventAgentMiddleware(AgentMiddleware):
         except Exception as err:
             log_event("model", "模型调用失败", level="ERROR", error_type=type(err).__name__,
                       upstream_status=getattr(err, "status_code", None))
-            raise ValueError(err)
+            raise
 
     async def awrap_tool_call(
         self,
@@ -129,7 +131,7 @@ class EmitEventAgentMiddleware(AgentMiddleware):
                         else "END"
                     ),
                     "title": f"执行可用{tool_type}: {display_tool_name}",
-                    "message": tool_result.content,
+                    "message": getattr(tool_result, "content", "执行状态已更新"),
                 }
             )
             return tool_result
@@ -143,7 +145,7 @@ class EmitEventAgentMiddleware(AgentMiddleware):
                     "message": str(err),
                 }
             )
-            return ToolMessage(content=str(err), name=request.tool_call["name"], tool_call_id=request.tool_call["id"])
+            return ToolMessage(content=str(err), name=request.tool_call["name"], tool_call_id=request.tool_call["id"], status="error")
 
 class GeneralAgent:
     def __init__(self, agent_config: AgentConfig):
@@ -195,7 +197,9 @@ class GeneralAgent:
 
         emit_event_middleware = EmitEventAgentMiddleware(self.get_tool_display_name)
 
-        return [emit_event_middleware]
+        from agentchat.services.memory.context import ContextBudgetMiddleware
+        return [emit_event_middleware, ContextBudgetMiddleware(self.chat_model,
+                self.tools + self.mcp_agent_as_tools + self.skill_agent_as_tools, persistent=True)]
 
 
     async def setup_language_model(self):
@@ -266,6 +270,8 @@ class GeneralAgent:
 
 
     async def setup_tools(self) -> List[BaseTool]:
+        from agentchat.services.memory.context import result_reader_tool
+        from agentchat.services.memory.explicit import explicit_memory_tools
         def create_openapi_tool_executor(tool_adapter, tool_name):
             """闭包创建一个执行OpenAPI Tool的方法"""
             async def _execute_wrapper(**kwargs):
@@ -276,7 +282,9 @@ class GeneralAgent:
 
             return _execute_wrapper
 
-        tools = []
+        tools = [result_reader_tool()]
+        if self.agent_config.enable_memory:
+            tools.extend(explicit_memory_tools())
         db_tools = await ToolService.get_tools_from_id(self.agent_config.tool_ids)
         for db_tool in db_tools:
             if db_tool.is_user_defined:
@@ -426,7 +434,8 @@ class GeneralAgent:
             ):
                 if token == "custom":
                     yield self.wrap_event(metadata)
-                elif isinstance(metadata[0], AIMessageChunk) and metadata[0].content:
+                elif (isinstance(metadata[0], AIMessageChunk) and metadata[0].content
+                      and "agentchat_internal" not in metadata[1].get("tags", [])):
                     response_content += metadata[0].content
                     yield {
                         "type": "response_chunk",
@@ -444,7 +453,7 @@ class GeneralAgent:
                 "type": "error",
                 "timestamp": time.time(),
                 "data": {
-                    "message": "模型执行失败，已保留收到的内容，请重试。",
+                    "message": str(err) if type(err).__name__ == "ContextCapacityError" else "模型执行失败，已保留收到的内容，请重试。",
                 },
             }
 

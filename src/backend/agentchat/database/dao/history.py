@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 from typing import List
 
 from sqlmodel import Session, delete, select, update
+from sqlalchemy import func
 
 from agentchat.database.models.conversation import ConversationTable
 from agentchat.database.models.history import HistoryTable
@@ -12,14 +13,15 @@ from agentchat.utils.conversation_title import fallback_conversation_title
 class HistoryDao:
 
     @classmethod
-    async def create_history(cls, role: str, content: str, events: List[dict], conversation_id: str, token_usage: int = 0):
+    async def create_history(cls, role: str, content: str, events: List[dict], conversation_id: str, token_usage: int = 0, **metadata):
         """保存消息，首条用户消息同时设置短标题并标记异步生成机会。"""
         history = HistoryTable(
             content=content,
             role=role,
             events=events,
             conversation_id=conversation_id,
-            token_usage=token_usage
+            token_usage=token_usage,
+            **metadata
         )
         async with async_session_getter() as session:
             # 先锁定会话行，再判断是否已有用户消息，避免同时发送时重复触发标题任务。
@@ -27,6 +29,9 @@ class HistoryDao:
                 ConversationTable.conversation_id == conversation_id).values(update_time=datetime.now(timezone(timedelta(hours=8))).replace(tzinfo=None)))
             if not activity.rowcount:
                 raise ValueError("会话不存在")
+            history.seq = (await session.exec(select(func.max(HistoryTable.seq)).where(
+                HistoryTable.conversation_id == conversation_id))).one() or 0
+            history.seq += 1
             # 保留微秒时间，确保同一秒内连续发送和回复的顺序稳定。
             history.create_time = datetime.now(timezone(timedelta(hours=8))).replace(tzinfo=None)
             history.update_time = history.create_time
@@ -45,6 +50,7 @@ class HistoryDao:
             await session.refresh(history)
             return {
                 "history_id": history.id,
+                "seq": history.seq,
                 "first_user": first_user,
                 "title": title,
             }

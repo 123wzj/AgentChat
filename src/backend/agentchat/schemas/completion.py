@@ -7,6 +7,8 @@ class CompletionReq(BaseModel):
     user_input: str = Field(description="用户的问题")
     conversation_id: str = Field(description="对话的ID值")
     agent_id: Optional[str] = Field(None, min_length=1, description="本次回复使用的智能体 ID；省略时使用会话当前选择")
+    memory_entity_key: str = Field("", max_length=240, description="当前任务实体，只用于记忆相关性筛选")
+    memory_conditions: Dict[str, str] = Field(default_factory=dict, description="当前任务条件，只用于相关性筛选")
     file_url: Optional[str] = Field(None, description="对话中上传的文件的oss链接")
     file_name: Optional[str] = Field(None, max_length=512, description="附件原始文件名")
     file_size: Optional[int] = Field(None, ge=0, description="附件大小，字节")

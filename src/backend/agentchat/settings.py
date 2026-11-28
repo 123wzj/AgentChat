@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     wechat_config: dict = {}
     default_config: dict = {}
     simple_mode: bool = False
+    memory: dict = {}
+    context: dict = {}
     server: ServerConfig = ServerConfig()
     rag: Rag | None = None
     tools: Tools | None = None

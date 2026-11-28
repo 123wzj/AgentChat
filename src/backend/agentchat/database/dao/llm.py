@@ -16,11 +16,17 @@ class LLMDao:
         api_key: str,
         provider: str,
         user_id: str,
-        show_model: str = ""
+        show_model: str = "",
+        context_window: int = 256000,
+        input_limit: int = 200000,
+        max_output_tokens: int = 56000,
     ):
         with session_getter() as session:
             llm = LLMTable(
                 model=model,
+                context_window=context_window,
+                input_limit=input_limit,
+                max_output_tokens=max_output_tokens,
                 show_model=show_model.strip(),
                 base_url=base_url,
                 api_key=api_key,
@@ -47,12 +53,18 @@ class LLMDao:
         api_key: str = None,
         provider: str = None,
         llm_type: str = None,
-        show_model: str = None
+        show_model: str = None,
+        context_window: int = None,
+        input_limit: int = None,
+        max_output_tokens: int = None,
     ):
         update_values = {
             k: v
             for k, v in {
                 "model": model,
+                "context_window": context_window,
+                "input_limit": input_limit,
+                "max_output_tokens": max_output_tokens,
                 "show_model": show_model.strip() if show_model is not None else None,
                 "base_url": base_url,
                 "api_key": api_key,
